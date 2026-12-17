@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Android — Kotlin/XML Course Book</title>
+    <style>
+        :root {
+            --primary-color: #3DDC84; /* Android Green */
+            --secondary-color: #073042; /* Dark Navy */
+            --text-color: #333;
+            --light-gray: #f4f4f4;
+            --border-color: #ddd;
+            --code-bg: #f8f8f8;
+            --accent-color: #4285F4; /* Google Blue */
+        }
+
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: white;
+        }
+
+        /* PDF/Print specific styles */
+        .page-break {
+            page-break-before: always;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--secondary-color);
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 32pt;
+            text-align: center;
+            margin-top: 5cm;
+            margin-bottom: 2cm;
+        }
+
+        h2 {
+            font-size: 24pt;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 2cm;
+        }
+
+        h3 {
+            font-size: 18pt;
+            margin-top: 1.5cm;
+        }
+
+        .cover-page {
+            text-align: center;
+            height: 29.7cm; /* A4 Height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            page-break-after: always;
+        }
+
+        .subtitle {
+            font-size: 18pt;
+            color: #666;
+            margin-bottom: 2cm;
+        }
+
+        .course-meta {
+            text-align: left;
+            display: inline-block;
+            font-size: 12pt;
+            margin-top: 3cm;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--light-gray);
+        }
+
+        .toc {
+            page-break-after: always;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .callout {
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid var(--primary-color);
+            background-color: var(--light-gray);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning {
+            border-left-color: #ff4444;
+            background-color: #fff0f0;
+        }
+
+        .exercise-box {
+            border: 2px solid var(--secondary-color);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 10px;
+            background-color: #fafafa;
+        }
+
+        .exercise-box h4 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 10pt;
+            border-radius: 5px;
+            page-break-inside: avoid;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background-color: var(--code-bg);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li::before {
+            content: "☐ ";
+            font-family: monospace;
+        }
+
+        .summary-box {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .summary-box h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 1cm;
+            right: 1cm;
+            font-size: 10pt;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-page">
+        <h1>Android — Kotlin/XML</h1>
+        <div class="subtitle">A Comprehensive Guide to Modern Android Development</div>
+        
+        <div class="course-meta">
+            <strong>Level:</strong> Beginner to Intermediate<br>
+            <strong>Estimated Learning Time:</strong> 12-16 Weeks<br>
+            <strong>Prerequisites:</strong> Basic computer literacy, basic logic understanding.<br>
+            <strong>Main Skills Acquired:</strong> Kotlin Programming, XML UI Design, Android Architecture (MVVM), Local Data Persistence, API Integration, App Publishing.
+        </div>
+    </div>
+
+    <div class="toc page-break">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#mod1">Module 1: Android Fundamentals</a></li>
+            <li><a href="#mod2">Module 2: Kotlin</a></li>
+            <li><a href="#mod3">Module 3: XML UI</a></li>
+            <li><a href="#mod4">Module 4: Activities & Navigation</a></li>
+            <li><a href="#mod5">Module 5: User Interaction</a></li>
+            <li><a href="#mod6">Module 6: Data</a></li>
+            <li><a href="#mod7">Module 7: Architecture</a></li>
+            <li><a href="#mod8">Module 8: APIs & Networking</a></li>
+            <li><a href="#mod9">Module 9: Android Features</a></li>
+            <li><a href="#mod10">Module 10: Publishing</a></li>
+            <li><a href="#final">Final Project</a></li>
+        </ul>
+    </div>
+
+    <div id="intro" class="page-break">
+        <h2>Introduction</h2>
+        <p>Welcome to the <strong>Android — Kotlin/XML</strong> course. Android is the most widely used mobile operating system in the world, powering billions of devices. Learning to build apps for this platform allows you to reach a global audience and create tools that people use every single day.</p>
+        
+        <h3>What you will learn</h3>
+        <p>This course is designed to take you from zero to a professional level. You will start with the basics of the Android environment, master the Kotlin language, learn how to design beautiful interfaces with XML, and eventually build a complex, offline-first application that interacts with the cloud.</p>
+        
+        <h3>Why this subject matters</h3>
+        <p>Mobile development is no longer just about "making an app." It's about creating seamless experiences across various screen sizes, handling unreliable network conditions, and managing limited device resources. By mastering these skills, you become a versatile developer capable of solving real-world problems.</p>
+        
+        <h3>How to use this book</h3>
+        <p>Each module follows a structured path: <strong>Concepts &rarr; Examples &rarr; Common Mistakes &rarr; Exercises</strong>. We strongly recommend that you do not skip the exercises. Programming is a craft learned by doing, not by reading.</p>
+    </div>
+
+    <!-- MODULE 1 -->
+    <div id="mod1" class="page-break">
+        <h2>Module 1 — Android Fundamentals</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the Android OS architecture.</li>
+            <li>Set up and navigate Android Studio.</li>
+            <li>Understand the Android project structure.</li>
+            <li>Configure Gradle build system.</li>
+            <li>Run apps on Emulators and physical devices.</li>
+        </ul>
+
+        <h3>Android Architecture</h3>
+        <p>Android is not just a set of APIs; it is a sophisticated software stack. At its core, it is based on the Linux kernel, which handles low-level tasks like memory management and hardware drivers.</p>
+        
+        <div class="callout">
+            <strong>Key Concept: The Android Stack</strong><br>
+            1. <strong>Linux Kernel:</strong> Hardware abstraction and process management.<br>
+            2. <strong>HAL (Hardware Abstraction Layer):</strong> Standard interfaces for hardware (Camera, Bluetooth).<br>
+            3. <strong>Android Runtime (ART):</strong> Executes the DEX bytecode of your app.<br>
+            4. <strong>Java API Framework:</strong> The tools you use (Activity, View, ContentProvider).<br>
+            5. <strong>System Apps:</strong> The apps the user interacts with.
+        </div>
+
+        <h3>Android Studio & Project Structure</h3>
+        <p>Android Studio is the official IDE. When you create a new project, you'll see several folders. Understanding these is crucial to avoid confusion.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Folder/File</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>app/manifests/AndroidManifest.xml</code></td>
+                    <td>The "ID card" of your app. Declares permissions, activities, and app metadata.</td>
+                </tr>
+                <tr>
+                    <td><code>app/java/</code></td>
+                    <td>Contains your Kotlin/Java source code.</td>
+                </tr>
+                <tr>
+                    <td><code>app/res/layout/</code></td>
+                    <td>XML files that define how your screens look.</td>
+                </tr>
+                <tr>
+                    <td><code>app/res/values/</code></td>
+                    <td>Strings, colors, and styles used across the app.</td>
+                </tr>
+                <tr>
+                    <td><code>build.gradle (Project)</code></td>
+                    <td>Configuration for the entire project.</td>
+                </tr>
+                <tr>
+                    <td><code>build.gradle (Module)</code></td>
+                    <td>Configuration for the app module (dependencies, versioning).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Gradle</h3>
+        <p>Gradle is the build automation tool Android uses. It takes your source code, resources, and dependencies and compiles them into a single <code>.apk</code> or <code>.aab</code> file.</p>
+        <p>Common Gradle tasks include <code>sync</code> (matching the IDE to the build file), <code>assemble</code> (building the APK), and <code>clean</code> (removing old build artifacts).</p>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 1</h4>
+            <p><strong>Basic:</strong> Install Android Studio and create a "Hello World" project. Successfully run it on an emulator.</p>
+            <p><strong>Intermediate:</strong> Locate the <code>AndroidManifest.xml</code> file and change the app's label (the name shown on the home screen) to "My First App".</p>
+            <p><strong>Challenge:</strong> Create a physical device connection via USB Debugging and run the app on your actual phone.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 1 Summary</h3>
+            <p>You've learned that Android is a layered architecture, Android Studio is your primary tool, and Gradle is the engine that builds your app. The project structure separates logic (Java/Kotlin) from presentation (XML) and configuration (Manifest/Gradle).</p>
+        </div>
+    </div>
+
+    <!-- MODULE 2 -->
+    <div id="mod2" class="page-break">
+        <h2>Module 2 — Kotlin</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Declare and use different variable types.</li>
+            <li>Write clean, reusable functions.</li>
+            <li>Implement Object-Oriented Programming using classes.</li>
+            <li>Manage collections of data.</li>
+            <li>Handle nullability safely.</li>
+            <li>Use higher-order functions and lambdas.</li>
+        </ul>
+
+        <h3>Variables and Types</h3>
+        <p>Kotlin is a statically typed language, but it uses <strong>type inference</strong> to make code more concise.</p>
+        <pre>
+// Immutable variable (Read-only)
+val name = "Android Developer" 
+
+// Mutable variable (Can be changed)
+var score = 0
+score = 10 // Allowed
+
+// Explicit types
+val age: Int = 25
+val isStudent: Boolean = true
+        </pre>
+        <div class="callout">
+            <strong>Tip:</strong> Always prefer <code>val</code> over <code>var</code>. This makes your code more predictable and prevents accidental state changes.
+        </div>
+
+        <h3>Null Safety</h3>
+        <p>The "Billion Dollar Mistake" in programming is the <code>NullPointerException</code>. Kotlin solves this by distinguishing between nullable and non-nullable types.</p>
+        <pre>
+var username: String = "John"
+// username = null // Compilation error!
+
+var email: String? = "john@example.com"
+email = null // Allowed because of the '?'
+        </pre>
+        <p>To use a nullable variable, you must handle the null case using the <strong>Safe Call operator</strong> (<code>?.</code>) or the <strong>Elvis operator</strong> (<code>?:</code>).</p>
+        <pre>
+// Safe call: print length only if email is not null
+println(email?.length)
+
+// Elvis operator: provide a default value if null
+val displayEmail = email ?: "No email provided"
+        </pre>
+
+        <h3>Functions and Lambdas</h3>
+        <p>Functions are the building blocks of your logic. Kotlin allows for concise function definitions.</p>
+        <pre>
+fun calculateTotal(price: Double, tax: Double): Double {
+    return price + (price * tax)
+}
+
+// Single-expression function
+fun greet(name: String) = println("Hello, $name!")
+        </pre>
+        <p><strong>Lambdas</strong> are essentially anonymous functions that can be passed as arguments. They are used extensively in Android for click listeners.</p>
+        <pre>
+val numbers = listOf(1, 2, 3, 4, 5)
+val doubled = numbers.map { it * 2 } // 'it' refers to the current element
+        </pre>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 2</h4>
+            <p><strong>Basic:</strong> Write a program that takes two numbers and prints their sum, difference, and product.</p>
+            <p><strong>Intermediate:</strong> Create a <code>User</code> class with properties like <code>name</code>, <code>age</code>, and <code>email</code> (nullable). Write a function that prints the user's info, providing a default value if the email is null.</p>
+            <p><strong>Challenge:</strong> Create a list of integers and use a lambda expression (like <code>filter</code>) to create a new list containing only the even numbers.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 2 Summary</h3>
+            <p>Kotlin provides a modern, safe way to write code. You've learned the difference between <code>val</code> and <code>var</code>, how to prevent app crashes using null safety, and how to use lambdas to write more expressive code.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 3 -->
+    <div id="mod3" class="page-break">
+        <h2>Module 3 — XML UI</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the View hierarchy.</li>
+            <li>Use common Layouts (LinearLayout, RelativeLayout).</li>
+            <li>Master ConstraintLayout for responsive design.</li>
+            <li>Manage resources (strings, colors, dimensions).</li>
+            <li>Implement styles and themes for consistency.</li>
+        </ul>
+
+        <h3>The View Hierarchy</h3>
+        <p>Everything you see on an Android screen is a <strong>View</strong>. A <strong>ViewGroup</strong> is a special type of view that can contain other views, creating a tree-like hierarchy.</p>
+        
+        <div class="callout">
+            <strong>Common Views:</strong>
+            <ul>
+                <li><code>TextView</code>: For displaying text.</li>
+                <li><code>EditText</code>: For user input.</li>
+                <li><code>Button</code>: For triggering actions.</li>
+                <li><code>ImageView</code>: For displaying graphics.</li>
+            </ul>
+        </div>
+
+        <h3>Layouts</h3>
+        <p>Layouts determine how views are positioned. While <code>LinearLayout</code> (stacks views vertically or horizontally) is simple, <code>ConstraintLayout</code> is the industry standard.</p>
+        
+        <p><strong>ConstraintLayout</strong> allows you to position views relative to the parent container or other views, reducing the need for nested layouts (which improves performance).</p>
+        
+        <pre>
+<!-- Example: Centering a button in the screen -->
+<Button
+    android:id="@+id/btnSubmit"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Submit"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+        </pre>
+
+        <h3>Resources and Styles</h3>
+        <p>Hardcoding text like <code>android:text="Login"</code> is a bad practice. Instead, use the <code>res/values/strings.xml</code> file. This allows for easy translation (Localization).</p>
+        <pre>
+<!-- strings.xml -->
+&lt;string name="login_btn">Login to Account&lt;/string&gt;
+
+<!-- layout.xml -->
+android:text="@string/login_btn"
+        </pre>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 3</h4>
+            <p><strong>Basic:</strong> Design a simple "Login" screen with two <code>EditTexts</code> (Email, Password) and one <code>Button</code> using a <code>LinearLayout</code>.</p>
+            <p><strong>Intermediate:</strong> Convert that Login screen to use <code>ConstraintLayout</code>. Ensure the button is centered and the inputs are aligned.</p>
+            <p><strong>Challenge:</strong> Create a custom style in <code>themes.xml</code> for your buttons (e.g., specific color and rounded corners) and apply it to all buttons in your app.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 3 Summary</h3>
+            <p>XML defines the "what" and "where" of your UI. By using <code>ConstraintLayout</code>, you can create flexible designs. By using resource files, you ensure your app is maintainable and ready for global users.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 4 -->
+    <div id="mod4" class="page-break">
+        <h2>Module 4 — Activities & Navigation</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the Activity Lifecycle.</li>
+            <li>Pass data between screens using Intents.</li>
+            <li>Manage multiple activities in an app.</li>
+            <li>Implement basic navigation flows.</li>
+        </ul>
+
+        <h3>The Activity Lifecycle</h3>
+        <p>An Activity is a single screen in your app. Because mobile devices can be interrupted (calls, low battery), Android manages activities through a lifecycle.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>When it's called</th>
+                    <th>What to do here</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>onCreate()</code></td>
+                    <td>When activity is first created.</td>
+                    <td>Initialize UI, set layout.</td>
+                </tr>
+                <tr>
+                    <td><code>onStart()</code></td>
+                    <td>When activity becomes visible.</td>
+                    <td>Start UI-related updates.</td>
+                </tr>
+                <tr>
+                    <td><code>onResume()</code></td>
+                    <td>When activity starts interacting with user.</td>
+                    <td>Start animations, open camera.</td>
+                </tr>
+                <tr>
+                    <td><code>onPause()</code></td>
+                    <td>When activity is partially obscured.</td>
+                    <td>Pause ongoing actions.</td>
+                </tr>
+                <tr>
+                    <td><code>onStop()</code></td>
+                    <td>When activity is no longer visible.</td>
+                    <td>Save data, stop heavy processes.</td>
+                </tr>
+                <tr>
+                    <td><code>onDestroy()</code></td>
+                    <td>Before activity is destroyed.</td>
+                    <td>Final cleanup.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Intents</h3>
+        <p>An <strong>Intent</strong> is a messaging object used to request an action from another component.</p>
+        <ul>
+            <li><strong>Explicit Intent:</strong> Used to start a specific activity within your own app.</li>
+            <li><strong>Implicit Intent:</strong> Used to ask the system to find an app that can perform a task (e.g., "Open this URL in a browser").</li>
+        </ul>
+
+        <pre>
+// Explicit Intent to move from MainActivity to DetailActivity
+val intent = Intent(this, DetailActivity::class.java)
+intent.putExtra("USER_ID", 123) // Passing data
+startActivity(intent)
+        </pre>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 4</h4>
+            <p><strong>Basic:</strong> Create two activities. In the first, add a button that opens the second activity.</p>
+            <p><strong>Intermediate:</strong> In the first activity, create an <code>EditText</code>. Pass the text entered by the user to the second activity and display it in a <code>TextView</code>.</p>
+            <p><strong>Challenge:</strong> Implement an "Implicit Intent" that opens the user's default web browser to <code>www.google.com</code> when a button is clicked.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 4 Summary</h3>
+            <p>Activities are the heart of the user experience. By understanding the lifecycle, you prevent app crashes and battery drain. Using Intents, you can connect different screens and integrate with other apps on the device.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 5 -->
+    <div id="mod5" class="page-break">
+        <h2>Module 5 — User Interaction</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Handle button clicks and input events.</li>
+            <li>Create and validate forms.</li>
+            <li>Display dynamic lists using RecyclerView.</li>
+            <li>Implement Dialogs and Menus.</li>
+        </ul>
+
+        <h3>Handling Clicks</h3>
+        <p>The most common way to handle interaction is through the <code>setOnClickListener</code> method.</p>
+        <pre>
+val myButton: Button = findViewById(R.id.btnSubmit)
+myButton.setOnClickListener {
+    Toast.makeText(this, "Button Clicked!", Toast.LENGTH_SHORT).show()
+}
+        </pre>
+
+        <h3>RecyclerView</h3>
+        <p>When you have a large list of items, using a <code>ScrollView</code> is inefficient. <code>RecyclerView</code> "recycles" views that have scrolled off-screen, saving memory.</p>
+        <p><strong>Key Components:</strong></p>
+        <ul>
+            <li><strong>Adapter:</strong> The bridge between your data and the View.</li>
+            <li><strong>ViewHolder:</strong> Holds the references to the views for a single list item.</li>
+            <li><strong>LayoutManager:</strong> Determines if the list is vertical, horizontal, or a grid.</li>
+        </ul>
+
+        <h3>Dialogs and Menus</h3>
+        <p>Dialogs are used for critical alerts or confirmations. Menus provide secondary actions without cluttering the main UI.</p>
+        <pre>
+// Simple AlertDialog
+AlertDialog.Builder(this)
+    .setTitle("Delete Item")
+    .setMessage("Are you sure you want to delete this?")
+    .setPositiveButton("Yes") { dialog, which -> /* Delete logic */ }
+    .setNegativeButton("No", null)
+    .show()
+        </pre>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 5</h4>
+            <p><strong>Basic:</strong> Create a form with a <code>CheckBox</code> and a <code>RadioButton</code>. Display a message based on the user's selection.</p>
+            <p><strong>Intermediate:</strong> Create a <code>RecyclerView</code> that displays a list of 10 names from a Kotlin list.</p>
+            <p><strong>Challenge:</strong> Implement a <code>RecyclerView</code> where clicking on a list item opens a Dialog asking for confirmation to delete that item.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 5 Summary</h3>
+            <p>Interaction is what makes an app functional. From simple clicks to complex <code>RecyclerViews</code>, you now know how to capture user input and present dynamic data efficiently.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 6 -->
+    <div id="mod6" class="page-break">
+        <h2>Module 6 — Data</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Save simple settings with SharedPreferences/DataStore.</li>
+            <li>Understand relational data with SQLite.</li>
+            <li>Use Room for abstracting database operations.</li>
+            <li>Handle internal and external file storage.</li>
+        </ul>
+
+        <h3>SharedPreferences & DataStore</h3>
+        <p>For small pieces of data (like "Dark Mode: On" or "User Token"), use <code>SharedPreferences</code> (classic) or <code>Jetpack DataStore</code> (modern, asynchronous).</p>
+        <pre>
+// Saving a value
+val sharedPref = getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+with (sharedPref.edit()) {
+    putString("username", "AndroidDev")
+    apply()
+}
+        </pre>
+
+        <h3>Room Database</h3>
+        <p>Room is a wrapper over SQLite that makes database work safer and easier. It consists of three main components:</p>
+        <ol>
+            <li><strong>Entity:</strong> A class that represents a table in the database.</li>
+            <li><strong>DAO (Data Access Object):</strong> An interface where you define your SQL queries.</li>
+            <li><strong>Database:</strong> The main access point for the connection.</li>
+        </ol>
+        <pre>
+@Entity(tableName = "users")
+data class User(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val name: String
+)
+
+@Dao
+interface UserDao {
+    @Query("SELECT * FROM users")
+    fun getAll(): List&lt;User&gt;
+
+    @Insert
+    fun insert(user: User)
+}
+        </pre>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 6</h4>
+            <p><strong>Basic:</strong> Create a "Settings" screen where the user can save their name and age, and have it persist after the app is closed.</p>
+            <p><strong>Intermediate:</strong> Set up a Room database to store a list of "Tasks" (Title, Description, Completed status).</p>
+            <p><strong>Challenge:</strong> Build a simple "Notes" app that allows the user to add, view, and delete notes stored in Room.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 6 Summary</h3>
+            <p>Data persistence turns an app from a temporary tool into a useful product. You've learned how to handle small settings with SharedPreferences and structured data with Room.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 7 -->
+    <div id="mod7" class="page-break">
+        <h2>Module 7 — Architecture</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the MVVM (Model-View-ViewModel) pattern.</li>
+            <li>Implement ViewModels to survive configuration changes.</li>
+            <li>Use Repositories to abstract data sources.</li>
+            <li>Adopt lifecycle-aware development.</li>
+        </ul>
+
+        <h3>Why Architecture?</h3>
+        <p>Putting all your code in an Activity is called "God Object" anti-pattern. It makes code hard to test, debug, and maintain. Architecture separates concerns.</p>
+
+        <h3>MVVM Pattern</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Responsibility</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Model</strong></td>
+                    <td>Data logic (Room, API, Entities).</td>
+                </tr>
+                <tr>
+                    <td><strong>View</strong></td>
+                    <td>UI Logic (Activity, Fragment). Displays data from ViewModel.</td>
+                </tr>
+                <tr>
+                    <td><strong>ViewModel</strong></td>
+                    <td>Holds UI-related data. Acts as a bridge between Model and View.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout">
+            <strong>Crucial Concept: Configuration Changes</strong><br>
+            When a user rotates their phone, Android destroys and recreates the Activity. If your data is stored in the Activity, it's gone. <code>ViewModel</code> survives this rotation, keeping your data intact.
+        </div>
+
+        <pre>
+class UserViewModel(private val repository: UserRepository) : ViewModel() {
+    private val _userName = MutableLiveData&lt;String&gt;()
+    val userName: LiveData&lt;String&gt; = _userName
+
+    fun loadUser() {
+        _userName.value = repository.getUserName()
+    }
+}
+        </pre>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 7</h4>
+            <p><strong>Basic:</strong> Create a ViewModel that holds a simple counter. Observe the counter in the Activity and verify it doesn't reset when you rotate the screen.</p>
+            <p><strong>Intermediate:</strong> Refactor your "Notes" app from Module 6 to use the MVVM pattern (View &rarr; ViewModel &rarr; Repository &rarr; Room).</p>
+            <p><strong>Challenge:</strong> Implement <code>LiveData</code> or <code>StateFlow</code> to automatically update the UI whenever the database changes.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 7 Summary</h3>
+            <p>MVVM is the industry standard for Android. By separating your data (Model), your logic (ViewModel), and your UI (View), you create apps that are robust, scalable, and professional.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 8 -->
+    <div id="mod8" class="page-break">
+        <h2>Module 8 — APIs & Networking</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand HTTP methods and status codes.</li>
+            <li>Parse JSON data.</li>
+            <li>Use Retrofit for REST API requests.</li>
+            <li>Handle network errors and timeouts.</li>
+        </ul>
+
+        <h3>REST APIs & JSON</h3>
+        <p>Most apps get their data from a server via REST APIs using HTTP requests. The data is usually returned in <strong>JSON</strong> (JavaScript Object Notation) format.</p>
+        
+        <div class="callout">
+            <strong>HTTP Basics:</strong>
+            <ul>
+                <li><code>GET</code>: Retrieve data.</li>
+                <li><code>POST</code>: Send new data.</li>
+                <li><code>PUT</code>: Update existing data.</li>
+                <li><code>DELETE</code>: Remove data.</li>
+            </ul>
+        </div>
+
+        <h3>Retrofit</h3>
+        <p>Retrofit is the most popular library for networking in Android. It turns your HTTP API into a Kotlin interface.</p>
+        <pre>
+interface ApiService {
+    @GET("users/{id}")
+    suspend fun getUser(@Path("id") userId: Int): Response&lt;User&gt;
+}
+
+// Using the service
+val retrofit = Retrofit.Builder()
+    .baseUrl("https://api.example.com/")
+    .addConverterFactory(GsonConverterFactory.create())
+    .build()
+
+val service = retrofit.create(ApiService::class.java)
+        </pre>
+
+        <div class="warning">
+            <strong>Warning: Network on Main Thread</strong><br>
+            Android does not allow network requests on the Main (UI) Thread. Doing so will cause a <code>NetworkOnMainThreadException</code>. Always use Coroutines or background threads.
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 8</h4>
+            <p><strong>Basic:</strong> Use a free public API (like JSONPlaceholder) to fetch a list of "posts" and print them to the log.</p>
+            <p><strong>Intermediate:</strong> Create an app that fetches a user's profile image and name from an API and displays it in an <code>ImageView</code> and <code>TextView</code>.</p>
+            <p><strong>Challenge:</strong> Implement a search bar that calls an API on every keystroke (with debouncing) to show search results in a <code>RecyclerView</code>.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 8 Summary</h3>
+            <p>Networking allows your app to be dynamic and connected. You've learned how to communicate with servers using Retrofit, handle JSON data, and ensure your app stays responsive by moving network calls to the background.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 9 -->
+    <div id="mod9" class="page-break">
+        <h2>Module 9 — Android Features</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Create and trigger Notifications.</li>
+            <li>Request and handle Runtime Permissions.</li>
+            <li>Interact with device Sensors.</li>
+            <li>Capture photos using the Camera.</li>
+            <li>Implement Background Work.</li>
+        </ul>
+
+        <h3>Permissions</h3>
+        <p>Some features (like Camera or Location) are sensitive. You must declare them in the Manifest AND request them from the user at runtime.</p>
+        <pre>
+// Manifest
+&lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+
+// Runtime Request
+requestPermissions(arrayOf(Manifest.permission.CAMERA), 101)
+        </pre>
+
+        <h3>Notifications</h3>
+        <p>Notifications keep users engaged. They require a <strong>Notification Channel</strong> (on Android 8.0+) to categorize alerts.</p>
+        <pre>
+val builder = NotificationCompat.Builder(this, "CHANNEL_ID")
+    .setSmallIcon(R.drawable.notification_icon)
+    .setContentTitle("New Message")
+    .setContentText("You have a new message from Sarah")
+    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+with(NotificationManagerCompat.from(this)) {
+    notify(1, builder.build())
+}
+        </pre>
+
+        <h3>Background Work</h3>
+        <p>For tasks that must complete even if the app is closed (like uploading a file), use <strong>WorkManager</strong>. It handles battery optimization and rescheduling automatically.</p>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 9</h4>
+            <p><strong>Basic:</strong> Create a button that triggers a simple notification when clicked.</p>
+            <p><strong>Intermediate:</strong> Build a "Compass" app that uses the device's Accelerometer/Magnetometer sensors to show the current heading.</p>
+            <p><strong>Challenge:</strong> Create an app that requests Camera permission, takes a photo, and then schedules a background task (WorkManager) to "upload" that photo (simulated).</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 9 Summary</h3>
+            <p>Android is more than just screens; it's a set of powerful hardware features. You now know how to safely request permissions, alert users via notifications, and handle long-running tasks in the background.</p>
+        </div>
+    </div>
+
+    <!-- MODULE 10 -->
+    <div id="mod10" class="page-break">
+        <h2>Module 10 — Publishing</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand App Signing and Keystores.</li>
+            <li>Create Release Builds vs Debug Builds.</li>
+            <li>Compare APK and AAB formats.</li>
+            <li>Understand Play Store listing basics.</li>
+        </ul>
+
+        <h3>Debug vs Release</h3>
+        <p>When developing, you use a <strong>Debug Build</strong>, which is signed with a generic key and contains debugging symbols. For production, you must create a <strong>Release Build</strong>.</p>
+        
+        <div class="callout">
+            <strong>The Keystore:</strong> A release build requires a digital signature. This is stored in a <code>.jks</code> (Java Key Store) file. <strong>If you lose this file, you cannot update your app on the Play Store.</strong>
+        </div>
+
+        <h3>APK vs AAB</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Format</th>
+                    <th>Full Name</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>APK</strong></td>
+                    <td>Android Package</td>
+                    <td>The final installable file. Used for manual installation.</td>
+                </tr>
+                <tr>
+                    <td><strong>AAB</strong></td>
+                    <td>Android App Bundle</td>
+                    <td>The upload format for Play Store. Google uses it to generate optimized APKs for each specific device.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 10</h4>
+            <p><strong>Basic:</strong> Generate a signed Bundle (AAB) for your project in Android Studio.</p>
+            <p><strong>Intermediate:</strong> Create different "Build Variants" (e.g., a <code>free</code> version and a <code>pro</code> version) using Gradle <code>productFlavors</code>.</p>
+            <p><strong>Challenge:</strong> Write a "Release Checklist" including steps for ProGuard/R8 (code obfuscation) to protect your code from being reverse-engineered.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 10 Summary</h3>
+            <p>The journey ends when the app reaches the user. You've learned how to secure your app with signing, optimize the delivery size using AAB, and prepare your project for a professional release.</p>
+        </div>
+    </div>
+
+    <!-- FINAL PROJECT -->
+    <div id="final" class="page-break">
+        <h2>Final Project: "Personal Finance Tracker"</h2>
+        
+        <h3>Project Description</h3>
+        <p>You will build a complete, offline-first Personal Finance Tracker. This app will allow users to record their expenses and income, categorize them, and see a summary of their spending. It must be robust, follow MVVM architecture, and handle data persistence.</p>
+        
+        <h3>Requirements</h3>
+        <ul>
+            <li><strong>Core Logic:</strong> Add, Edit, and Delete transactions.</li>
+            <li><strong>Data:</strong> Store all transactions in a Room database.</li>
+            <li><strong>UI:</strong> 
+                <ul>
+                    <li>Dashboard showing total balance.</li>
+                    <li>List of transactions in a <code>RecyclerView</code>.</li>
+                    <li>Form to add new transactions.</li>
+                </ul>
+            </li>
+            <li><strong>Architecture:</strong> Full MVVM implementation (Activity &rarr; ViewModel &rarr; Repository &rarr; Room).</li>
+            <li><strong>Features:</strong> 
+                <ul>
+                    <li>A notification reminding the user to add their expenses daily.</li>
+                    <li>Export transactions to a text file in internal storage.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Recommended Milestones</h3>
+        <ol>
+            <li><strong>Milestone 1:</strong> Design the XML layouts (Dashboard and Form).</li>
+            <li><strong>Milestone 2:</strong> Set up the Room Entity, DAO, and Database.</li>
+            <li><strong>Milestone 3:</strong> Implement the ViewModel and Repository to handle data flow.</li>
+            <li><strong>Milestone 4:</strong> Connect the UI to the ViewModel using LiveData/StateFlow.</li>
+            <li><strong>Milestone 5:</strong> Add the Notification and File Export features.</li>
+            <li><strong>Milestone 6:</strong> Final testing, bug fixing, and generating a signed AAB.</li>
+        </ol>
+
+        <div class="exercise-box">
+            <h4>Student Checklist</h4>
+            <ul class="checklist">
+                <li>The app does not crash on screen rotation.</li>
+                <li>Data persists after closing and reopening the app.</li>
+                <li>The UI is responsive on different screen sizes.</li>
+                <li>The code follows the MVVM pattern.</li>
+                <li>The notification triggers as expected.</li>
+            </ul>
+        </div>
+
+        <div class="callout">
+            <strong>Extension Ideas:</strong>
+            <ul>
+                <li>Integrate a Charting library to show spending by category in a Pie Chart.</li>
+                <li>Add a Cloud Sync feature using a REST API (Firebase or custom).</li>
+                <li>Implement biometric authentication (Fingerprint/Face) to open the app.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        Android — Kotlin/XML Course Book &bull; Page 
+    </div>
+
+</body>
+</html>

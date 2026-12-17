@@ -1,0 +1,130 @@
+<!-- File: index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CUDA Memory & Architecture Diagram</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="canvas">
+    <h1>CUDA Memory & Architecture — Visual Diagram</h1>
+
+    <section class="legend">
+      <h2>Legend</h2>
+      <ul>
+        <li><span class="chip reg"></span> Registers (per-thread)</li>
+        <li><span class="chip shared"></span> Shared Memory (per-block / per-SM)</li>
+        <li><span class="chip l1"></span> L1 Cache (per-SM)</li>
+        <li><span class="chip l2"></span> L2 Cache (chip-wide)</li>
+        <li><span class="chip global"></span> Global Memory (VRAM)</li>
+        <li><span class="chip local"></span> Local Memory (spilled registers)</li>
+        <li><span class="chip const"></span> Constant Memory (cached)</li>
+        <li><span class="chip tex"></span> Texture Cache / Surface</li>
+        <li><span class="chip host"></span> Host Memory / Pinned Host</li>
+        <li><span class="chip unif"></span> Unified Memory (managed)</li>
+        <li><span class="chip inter"></span> Interconnect (PCIe / NVLink)</li>
+      </ul>
+    </section>
+
+    <section class="diagram">
+      <div class="gpu-chip">
+        <div class="chip-title">GPU die (SMs & Caches)</div>
+
+        <!-- SM Block (repeated visually) -->
+        <div class="sm-row">
+          <article class="sm">
+            <div class="sm-title">SM 0</div>
+            <div class="sm-inner">
+              <div class="row">
+                <div class="block registers">
+                  <div class="label">Registers<br><small>per-thread (file)</small></div>
+                  <div class="grid regs-grid">
+                    <!-- simulate many little registers -->
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="block sharedmem">
+                  <div class="label">Shared Memory<br><small>per-block / per-SM</small></div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="block l1cache">
+                  <div class="label">L1 Cache<br><small>per-SM</small></div>
+                </div>
+
+                <div class="block warp">
+                  <div class="label">Warp Scheduler<br><small>selects ready warps</small></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="sm">
+            <div class="sm-title">SM 1</div>
+            <div class="sm-inner clone">
+              <div class="row">
+                <div class="block registers"><div class="label">Registers</div></div>
+                <div class="block sharedmem"><div class="label">Shared Memory</div></div>
+              </div>
+              <div class="row">
+                <div class="block l1cache"><div class="label">L1 Cache</div></div>
+                <div class="block warp"><div class="label">Warp Scheduler</div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- L2 + Global below SMs -->
+        <div class="backplane">
+          <div class="block l2">
+            <div class="label">L2 Cache<br><small>shared across SMs</small></div>
+          </div>
+
+          <div class="block global">
+            <div class="label">Global Memory (VRAM)<br><small>high capacity, high latency</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other memories and host -->
+      <div class="extras">
+        <div class="stack">
+          <div class="block local"><div class="label">Local Memory<br><small>spilled regs → global</small></div></div>
+          <div class="block const"><div class="label">Constant Memory<br><small>cached, read-only</small></div></div>
+          <div class="block tex"><div class="label">Texture Cache<br><small>spatial locality</small></div></div>
+        </div>
+
+        <div class="host">
+          <div class="block hostmem"><div class="label">Host RAM (pinned)<br><small>CPU side</small></div></div>
+          <div class="block unif"><div class="label">Unified Memory<br><small>managed, migrated pages</small></div></div>
+          <div class="block inter"><div class="label">PCIe / NVLink<br><small>interconnect (bandwidth/latency)</small></div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="notes">
+      <h2>Notes</h2>
+      <ol>
+        <li>Registers are the fastest and private to each thread; too many → spill to Local Memory.</li>
+        <li>Shared memory and L1 are on-chip and often share the same physical pool; configurable on some GPUs.</li>
+        <li>L2 is larger and shared across SMs; it sits between SMs and VRAM.</li>
+        <li>Global memory (VRAM) is high-bandwidth but high-latency; accesses should be coalesced for best throughput.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <small>Note: the info in this diagram is not accurate and was made by AI, use it just to revise.</small>
+    </footer>
+  </main>
+</body>
+</html>
+
+

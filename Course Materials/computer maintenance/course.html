@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Maintenance - Course Book</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --border-color: #ddd;
+            --code-bg: #f4f4f4;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: white;
+        }
+
+        /* Print specific rules */
+        .page-break {
+            page-break-before: always;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            page-break-after: avoid;
+        }
+
+        h1 { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; }
+        h2 { font-size: 1.8rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.3rem; margin-top: 2rem; }
+        h3 { font-size: 1.4rem; margin-top: 1.5rem; }
+
+        .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 10px double var(--primary-color);
+            box-sizing: border-box;
+            padding: 2rem;
+        }
+
+        .cover-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .cover-details {
+            margin-top: 3rem;
+            font-size: 1.1rem;
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .toc {
+            page-break-after: always;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .callout {
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--accent-color);
+            background-color: var(--light-bg);
+            border-radius: 0 5px 5px 0;
+        }
+
+        .callout.warning { border-left-color: var(--warning-color); }
+        .callout.danger { border-left-color: var(--danger-color); }
+        .callout.success { border-left-color: var(--success-color); }
+
+        .exercise-box {
+            border: 2px solid var(--border-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        .exercise-box h4 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .summary-box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .summary-box h3 { color: white; margin-top: 0; }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist li::before {
+            content: "☐ ";
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 2rem;
+        }
+
+        .svg-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        /* PDF Typography adjustments */
+        p {
+            text-align: justify;
+            hyphens: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <h1>COMPUTER MAINTENANCE</h1>
+        <div class="cover-subtitle">A Comprehensive Guide to Hardware, Assembly, and Troubleshooting</div>
+        <div class="cover-details">
+            <p><strong>Level:</strong> Beginner to Intermediate</p>
+            <p><strong>Estimated Learning Time:</strong> 80 - 100 Hours</p>
+            <p><strong>Prerequisites:</strong> Basic computer literacy (typing, using a mouse, basic file management).</p>
+            <p><strong>Main Skills Acquired:</strong> 
+                <ul>
+                    <li>Identifying and selecting PC components</li>
+                    <li>Assembling a computer from scratch</li>
+                    <li>Installing and configuring Operating Systems</li>
+                    <li>Diagnosing hardware and software failures</li>
+                    <li>Performing preventive maintenance</li>
+                    <li>Basic home/small office networking</li>
+                </ul>
+            </p>
+        </div>
+        <div class="footer">© 2026 Computer Maintenance Course Material</div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#module1">Module 1: Computer Fundamentals</a></li>
+            <li><a href="#module2">Module 2: PC Assembly</a></li>
+            <li><a href="#module3">Module 3: Operating Systems</a></li>
+            <li><a href="#module4">Module 4: Troubleshooting</a></li>
+            <li><a href="#module5">Module 5: Hardware Diagnosis</a></li>
+            <li><a href="#module6">Module 6: Maintenance</a></li>
+            <li><a href="#module7">Module 7: Networking Basics</a></li>
+            <li><a href="#finalproject">Final Project: The Master Diagnosis</a></li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Introduction -->
+    <section id="introduction">
+        <h2>Introduction</h2>
+        <p>Welcome to the <strong>Computer Maintenance</strong> course. Whether you are an aspiring IT professional, a gaming enthusiast, or someone who simply wants to take control of their own technology, this course provides the foundational knowledge and practical skills required to build, maintain, and repair modern computers.</p>
+        
+        <h3>What You Will Learn</h3>
+        <p>This course is designed as a journey. We start with the "atoms" of the computer—the individual hardware components—and move toward the complex interaction of hardware, firmware, and software. By the end of this book, you will not only know how to put a PC together but, more importantly, you will understand <em>why</em> it works and how to fix it when it doesn't.</p>
+
+        <h3>Why This Subject Matters</h3>
+        <p>In an era of "disposable" electronics, the ability to maintain and repair hardware is a superpower. It reduces electronic waste, saves significant amounts of money, and provides a deep understanding of the tools that power our modern world. From a professional standpoint, these skills are the bedrock of System Administration, Cyber Security, and Hardware Engineering.</p>
+
+        <h3>How to Use This Book</h3>
+        <p>This is a practical guide. To get the most out of it:</p>
+        <ul>
+            <li><strong>Read then Do:</strong> Don't just read the modules. If you have access to an old computer, try to identify the parts or perform the tests described.</li>
+            <li><strong>Follow the Exercises:</strong> Each module ends with exercises. Attempt them before looking for solutions.</li>
+            <li><strong>Build a Lab:</strong> If possible, gather a set of tools (screwdrivers, thermal paste, USB drives) as you progress.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 1 -->
+    <section id="module1">
+        <h2>Module 1: Computer Fundamentals</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Identify all major internal PC components.</li>
+            <li>Understand the role of the CPU, RAM, Storage, and GPU.</li>
+            <li>Explain the function of the Motherboard and PSU.</li>
+            <li>Distinguish between different types of peripherals.</li>
+        </ul>
+
+        <h3>1.1 The Brain: The CPU (Central Processing Unit)</h3>
+        <p>The CPU is the primary component of a computer that acts as its "brain." It executes instructions of a computer program by performing basic arithmetic, logic, controlling and input/output (I/O) operations.</p>
+        
+        <div class="callout">
+            <strong>Why it exists:</strong> A computer needs a central place to process data. Without a CPU, there is no way to "calculate" or "decide" what happens next in a program.
+        </div>
+
+        <p><strong>How it works:</strong> The CPU operates on a "Fetch-Decode-Execute" cycle. It fetches an instruction from memory, decodes what that instruction means, and executes it. Speed is measured in Gigahertz (GHz), representing billions of cycles per second.</p>
+
+        <h3>1.2 Short-Term Memory: RAM (Random Access Memory)</h3>
+        <p>RAM is volatile memory that stores data the CPU needs <em>right now</em>. When you open a web browser, the program is loaded from your storage (slow) into your RAM (fast) so the CPU can access it instantly.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>RAM (Volatile)</th>
+                    <th>Storage (Non-Volatile)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Speed</td>
+                    <td>Extremely Fast</td>
+                    <td>Relatively Slow</td>
+                </tr>
+                <tr>
+                    <td>Persistence</td>
+                    <td>Lost when power is off</td>
+                    <td>Saved when power is off</td>
+                </tr>
+                <tr>
+                    <td>Capacity</td>
+                    <td>Smaller (e.g., 16GB)</td>
+                    <td>Larger (e.g., 1TB)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>1.3 Long-Term Memory: Storage (SSD & HDD)</h3>
+        <p>Storage is where your files, OS, and applications live permanently. There are two primary types:</p>
+        <ul>
+            <li><strong>HDD (Hard Disk Drive):</strong> Uses spinning magnetic platters. Cheap for huge amounts of data, but slow and fragile.</li>
+            <li><strong>SSD (Solid State Drive):</strong> Uses flash memory (chips). Much faster, more durable, but more expensive per GB.</li>
+        </ul>
+
+        <h3>1.4 The Visuals: GPU (Graphics Processing Unit)</h3>
+        <p>The GPU handles the rendering of images and video. While CPUs are great at complex logic (serial processing), GPUs are designed for massive amounts of simple math performed simultaneously (parallel processing), which is perfect for calculating pixels on a screen.</p>
+
+        <h3>1.5 The Nervous System: The Motherboard</h3>
+        <p>The motherboard is the main circuit board that connects all components. It allows the CPU to talk to the RAM, the storage to send data to the GPU, and the PSU to provide power to everything.</p>
+
+        <h3>1.6 The Heart: PSU (Power Supply Unit)</h3>
+        <p>The PSU converts AC power from your wall outlet into the low-voltage DC power that computer components require. A poor-quality PSU is one of the most dangerous components; if it fails catastrophically, it can "fry" every other component in the system.</p>
+
+        <h3>1.7 Peripherals</h3>
+        <p>Peripherals are external devices that allow humans to interact with the machine.
+            <ul>
+                <li><strong>Input:</strong> Keyboard, Mouse, Microphone, Scanner.</li>
+                <li><strong>Output:</strong> Monitor, Speakers, Printer.</li>
+            </ul>
+        </p>
+
+        <div class="callout warning">
+            <strong>Common Mistake:</strong> Confusing RAM with Storage. Beginners often say, "I have 500GB of RAM," when they actually mean they have a 500GB SSD. Remember: RAM is for <em>working</em>, Storage is for <em>saving</em>.
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 1</h4>
+            <p><strong>Basic:</strong> List the three main components involved in loading a program from a disk to the screen.</p>
+            <p><strong>Intermediate:</strong> Explain why a computer with 64GB of RAM but a very slow HDD will still feel "slow" during boot-up.</p>
+            <p><strong>Challenge:</strong> Research the difference between Integrated Graphics (inside the CPU) and Dedicated Graphics (a separate GPU). When would you choose one over the other?</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 1 Summary</h3>
+            <p>We have covered the essential hardware components: the CPU (processing), RAM (short-term memory), Storage (long-term memory), GPU (visuals), Motherboard (connectivity), and PSU (power). Understanding these roles is critical before moving to assembly.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can identify the CPU, RAM, and Storage on a physical motherboard.</li>
+            <li>I can explain the difference between volatile and non-volatile memory.</li>
+            <li>I understand why a high-wattage PSU is necessary for high-end GPUs.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 2 -->
+    <section id="module2">
+        <h2>Module 2: PC Assembly</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand component compatibility (Sockets, Chipsets, Form Factors).</li>
+            <li>Follow a safe, step-by-step PC building process.</li>
+            <li>Configure basic BIOS/UEFI settings.</li>
+            <li>Perform a "First Boot" and install essential drivers.</li>
+        </ul>
+
+        <h3>2.1 Component Compatibility</h3>
+        <p>You cannot simply buy any CPU and any Motherboard. They must be compatible.</p>
+        <ul>
+            <li><strong>Socket:</strong> The physical slot on the motherboard. An Intel LGA 1700 CPU will not fit in an AMD AM4 socket.</li>
+            <li><strong>Chipset:</strong> The logic on the motherboard that determines features (e.g., overclocking, number of USB ports).</li>
+            <li><strong>Form Factor:</strong> The size of the board (ATX, Micro-ATX, ITX). The case must support the board size.</li>
+            <li><strong>RAM Type:</strong> DDR4 vs DDR5. These are physically different and not interchangeable.</li>
+        </ul>
+
+        <h3>2.2 Building a PC: Step-by-Step</h3>
+        <p>Follow this order to minimize the risk of having to take things apart again:</p>
+        <ol>
+            <li><strong>CPU Installation:</strong> Carefully place the CPU in the socket. <em>Warning: Never touch the pins.</em></li>
+            <li><strong>RAM Installation:</strong> Click the RAM into the slots. Refer to the manual for "Dual Channel" slots (usually slots 2 and 4).</li>
+            <li><strong>M.2 Storage:</strong> Install NVMe SSDs onto the motherboard before installing the large CPU cooler.</li>
+            <li><strong>Case Preparation:</strong> Install the I/O shield and standoffs in the case.</li>
+            <li><strong>Motherboard Mounting:</strong> Screw the motherboard into the case.</li>
+            <li><strong>PSU Installation:</strong> Slide the PSU into the bay and route the cables (24-pin Motherboard, 8-pin CPU, GPU cables).</li>
+            <li><strong>GPU Installation:</strong> Plug the GPU into the PCIe x16 slot and connect power cables.</li>
+            <li><strong>Cable Management:</strong> Use zip-ties to ensure airflow isn't blocked.</li>
+        </ol>
+
+        <div class="callout danger">
+            <strong>ESD (Electrostatic Discharge):</strong> A tiny spark of static electricity from your finger can kill a CPU. Always touch a grounded metal object (like the PC case) before touching components, or use an anti-static wrist strap.
+        </div>
+
+        <h3>2.3 BIOS/UEFI</h3>
+        <p>The BIOS (Basic Input/Output System) or the modern UEFI (Unified Extensible Firmware Interface) is the first software that runs. It tells the hardware how to start and where to find the Operating System.</p>
+        <p><strong>Key settings to check:</strong>
+            <ul>
+                <li><strong>Boot Order:</strong> Ensure the drive with the OS is the first priority.</li>
+                <li><strong>XMP/DOCP:</strong> Enable this to allow your RAM to run at its advertised speed instead of the slow default.</li>
+                <li><strong>Fan Curves:</strong> Adjust how fast fans spin based on temperature.</li>
+            </ul>
+        </p>
+
+        <h3>2.4 First Boot & Drivers</h3>
+        <p>The "POST" (Power-On Self-Test) is the moment of truth. If the computer beeps or shows a light and goes to BIOS, you succeeded. If not, check your cables.</p>
+        <p>Once the OS is installed, you must install <strong>Drivers</strong>. A driver is a translator that tells the OS how to use a specific piece of hardware (e.g., the NVIDIA driver tells Windows how to use the RTX 4090).</p>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 2</h4>
+            <p><strong>Basic:</strong> What is the difference between an ATX and an ITX motherboard?</p>
+            <p><strong>Intermediate:</strong> A user has installed a CPU and RAM, but the computer turns on and immediately off. What are the first three things you check?</p>
+            <p><strong>Challenge:</strong> Explain the "Dual Channel" RAM concept and why it improves performance over "Single Channel."</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 2 Summary</h3>
+            <p>We have moved from theory to practice. We learned that compatibility is key, that static electricity is a danger, and that the BIOS is the bridge between hardware and software.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can explain the difference between an LGA and PGA socket.</li>
+            <li>I know the correct order of assembly to avoid rework.</li>
+            <li>I can enter the BIOS and change the boot priority.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 3 -->
+    <section id="module3">
+        <h2>Module 3: Operating Systems</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Install Windows and Linux distributions.</li>
+            <li>Understand disk partitioning and filesystems.</li>
+            <li>Explain the role of the Bootloader.</li>
+            <li>Manage drive formatting and layout.</li>
+        </ul>
+
+        <h3>3.1 OS Installation Process</h3>
+        <p>Modern OS installation follows a similar pattern regardless of the platform:</p>
+        <ol>
+            <li><strong>Installation Media:</strong> Create a bootable USB drive (using tools like Rufus or Ventoy).</li>
+            <li><strong>Booting:</strong> Set the BIOS to boot from the USB.</li>
+            <li><strong>Partitioning:</strong> Defining where the OS will live on the disk.</li>
+            <li><strong>User Setup:</strong> Creating accounts and regional settings.</li>
+        </ol>
+
+        <h3>3.2 Partitions and Filesystems</h3>
+        <p>A <strong>Partition</strong> is a logical division of a hard drive. You can make one physical drive appear as two separate drives (C: and D:) to the user.</p>
+        
+        <p>A <strong>Filesystem</strong> is the method the OS uses to organize data. Common ones include:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Filesystem</th>
+                    <th>Primary OS</th>
+                    <th>Characteristics</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>NTFS</td>
+                    <td>Windows</td>
+                    <td>Supports large files, journaling, and permissions.</td>
+                </tr>
+                <tr>
+                    <td>ext4</td>
+                    <td>Linux</td>
+                    <td>Very efficient, standard for most Linux distros.</td>
+                </tr>
+                <tr>
+                    <td>FAT32 / exFAT</td>
+                    <td>Universal</td>
+                    <td>Compatible with almost everything; used for USB sticks.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.3 Bootloaders</h3>
+        <p>The <strong>Bootloader</strong> is a small piece of code that runs after the BIOS. Its only job is to find the OS kernel on the disk and load it into RAM.</p>
+        <ul>
+            <li><strong>Windows Boot Manager:</strong> The standard for Windows.</li>
+            <li><strong>GRUB (Grand Unified Bootloader):</strong> The standard for Linux. It allows "Dual Booting," where you can choose between Windows and Linux at startup.</li>
+        </ul>
+
+        <div class="callout warning">
+            <strong>Common Mistake:</strong> Formatting the wrong drive. During OS installation, it is easy to accidentally delete data on a secondary storage drive. <strong>Always</strong> back up data and double-check drive sizes before clicking "Format."
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 3</h4>
+            <p><strong>Basic:</strong> What is the purpose of a bootable USB drive?</p>
+            <p><strong>Intermediate:</strong> Explain why you would choose exFAT over NTFS for a USB drive that needs to work on both a Mac and a Windows PC.</p>
+            <p><strong>Challenge:</strong> Describe the process of "Dual Booting." What happens if you install Windows <em>after</em> Linux? (Hint: Research the Windows Boot Manager's behavior).</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 3 Summary</h3>
+            <p>We have learned how to transition from raw hardware to a functional machine by installing an OS, managing partitions, and understanding the boot process.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can create a bootable USB for Windows or Linux.</li>
+            <li>I understand the difference between NTFS and ext4.</li>
+            <li>I can explain what a partition is and why it's used.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 4 -->
+    <section id="module4">
+        <h2>Module 4: Troubleshooting</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Apply a systematic approach to "No Boot" scenarios.</li>
+            <li>Diagnose and resolve BSODs (Blue Screens) and freezing.</li>
+            <li>Identify causes of random shutdowns and slow performance.</li>
+            <li>Fix common driver conflicts.</li>
+        </ul>
+
+        <h3>4.1 The Systematic Approach</h3>
+        <p>The golden rule of troubleshooting is: <strong>Change only one thing at a time.</strong> If you change three settings and the computer starts working, you don't know which one fixed it—or if two of them are now causing a new problem.</p>
+
+        <h3>4.2 Scenario: The "No Boot"</h3>
+        <p>When a computer doesn't turn on, follow this flow:</p>
+        <ol>
+            <li><strong>Power Check:</strong> Are the cables plugged in? Is the PSU switch on?</li>
+            <li><strong>POST Check:</strong> Do fans spin? Are there beep codes or Debug LEDs on the motherboard?</li>
+            <li><strong>Minimum Boot:</strong> Strip the PC down to the bare essentials (1 stick of RAM, CPU, PSU). If it boots, add components one by one until it fails.</li>
+            <li><strong>CMOS Reset:</strong> Remove the motherboard battery for 30 seconds to reset BIOS to defaults.</li>
+        </ol>
+
+        <h3>4.3 Blue Screens and Freezing</h3>
+        <p>A <strong>BSOD (Blue Screen of Death)</strong> is Windows' way of saying, "Something happened that I can't recover from, so I'm stopping to prevent data loss."</p>
+        <p><strong>How to diagnose:</strong>
+            <ul>
+                <li><strong>Stop Code:</strong> Look at the code at the bottom (e.g., <code>CRITICAL_PROCESS_DIED</code>).</li>
+                <li><strong>Event Viewer:</strong> Check the Windows logs for "Error" or "Critical" events just before the crash.</li>
+                <li><strong>Memory Dump:</strong> Use tools like <em>BlueScreenView</em> to see which driver caused the crash.</li>
+            </ul>
+        </p>
+
+        <h3>4.4 Random Shutdowns & Slowness</h3>
+        <p><strong>Random Shutdowns:</strong> Usually caused by <strong>Overheating</strong> or <strong>PSU failure</strong>. If the CPU hits its thermal limit, it will shut down instantly to prevent melting.</p>
+        <p><strong>Slowness:</strong> 
+            <ul>
+                <li><strong>CPU Spike:</strong> Check Task Manager for "rogue" processes.</li>
+                <li><strong>Disk Bottleneck:</strong> An HDD at 100% usage will make a fast CPU feel slow.</li>
+                <li><strong>Thermal Throttling:</strong> The CPU slows itself down because it's too hot.</li>
+            </ul>
+        </p>
+
+        <div class="callout success">
+            <strong>Pro Tip:</strong> When dealing with driver problems, "Roll Back Driver" in Device Manager is often safer than "Update Driver," as the newest driver isn't always the most stable for older hardware.
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 4</h4>
+            <p><strong>Basic:</strong> What does "POST" stand for and what does it signify?</p>
+            <p><strong>Intermediate:</strong> You are helping a friend whose PC freezes every time they start a heavy game. What is your hypothesis and how do you test it?</p>
+            <p><strong>Challenge:</strong> A computer boots into BIOS but cannot find the OS on the SSD. List three possible reasons (Hardware, BIOS, and Software).</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 4 Summary</h3>
+            <p>Troubleshooting is a detective game. By isolating variables and using logs, we can move from "it's broken" to "the GPU driver is crashing" in a matter of minutes.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can perform a "minimum boot" test.</li>
+            <li>I know how to interpret a BSOD stop code.</li>
+            <li>I can identify the signs of thermal throttling.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 5 -->
+    <section id="module5">
+        <h2>Module 5: Hardware Diagnosis</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Perform stress tests and RAM validation.</li>
+            <li>Analyze CPU and GPU temperatures.</li>
+            <li>Interpret S.M.A.R.T. data for storage health.</li>
+            <li>Diagnose PSU voltage instability.</li>
+        </ul>
+
+        <h3>5.1 RAM Testing (MemTest86)</h3>
+        <p>RAM errors are insidious; they don't always cause crashes, sometimes they just silently corrupt your files. To test RAM, we use a tool like <strong>MemTest86</strong>, which writes patterns to every single bit of RAM and reads them back to check for errors.</p>
+
+        <h3>5.2 Thermal Monitoring</h3>
+        <p>Temperature is the enemy of electronics. We use tools like <em>HWMonitor</em> or <em>CoreTemp</em> to track:</p>
+        <ul>
+            <li><strong>Idle Temp:</strong> What the PC runs at doing nothing (usually 30-50°C).</li>
+            <li><strong>Load Temp:</strong> What it runs at during a stress test (usually 60-90°C).</li>
+            <li><strong>T-Junction:</strong> The maximum temperature before the CPU throttles or shuts down.</li>
+        </ul>
+
+        <h3>5.3 Storage Health: S.M.A.R.T.</h3>
+        <p><strong>S.M.A.R.T.</strong> (Self-Monitoring, Analysis, and Reporting Technology) is a monitoring system included in HDDs and SSDs. It tracks attributes like:</p>
+        <ul>
+            <li><strong>Reallocated Sectors Count:</strong> How many "bad spots" the drive has found and bypassed. If this number is increasing, the drive is dying.</li>
+            <li><strong>Power-On Hours:</strong> Total lifetime usage.</li>
+            <li><strong>SSD Wear Level:</strong> The percentage of life left in the flash cells.</li>
+        </ul>
+
+        <h3>5.4 PSU Diagnosis</h3>
+        <p>Diagnosing a PSU is dangerous because you are dealing with high voltages. 
+            <ul>
+                <li><strong>Visual Check:</strong> Look for "bulging capacitors" on the PSU board (if visible).</li>
+                <li><strong>Multimeter:</strong> Checking the 12V, 5V, and 3.3V rails for stability (for advanced users only).</li>
+                <li><strong>Swap Test:</strong> The most common method—replace the PSU with a known working one.</li>
+            </ul>
+        </p>
+
+        <div class="callout danger">
+            <strong>NEVER open a PSU casing.</strong> Capacitors inside a PSU can hold a lethal electrical charge even after the unit is unplugged. Only replace the unit or use external testers.
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 5</h4>
+            <p><strong>Basic:</strong> What does S.M.A.R.T. stand for and what is it used for?</p>
+            <p><strong>Intermediate:</strong> A user's PC works fine for 10 minutes, then crashes during a render. You see the CPU temp hit 100°C. What is the likely cause?</p>
+            <p><strong>Challenge:</strong> Explain the difference between a "Soft Error" and a "Hard Error" in RAM. Which one is fixed by a reboot?</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 5 Summary</h3>
+            <p>Hardware diagnosis moves us from guessing to knowing. Using MemTest, S.M.A.R.T., and thermal monitors allows us to pinpoint exactly which component is failing.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can run a RAM stress test.</li>
+            <li>I can identify a failing SSD using S.M.A.R.T. data.</li>
+            <li>I can distinguish between a PSU failure and a motherboard failure.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 6 -->
+    <section id="module6">
+        <h2>Module 6: Maintenance</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Perform safe physical cleaning of hardware.</li>
+            <li>Apply thermal paste correctly.</li>
+            <li>Optimize cooling configurations.</li>
+            <li>Implement a preventive maintenance schedule.</li>
+        </ul>
+
+        <h3>6.1 Physical Cleaning</h3>
+        <p>Dust acts as an insulator, trapping heat and forcing fans to work harder. Over time, this leads to thermal throttling.</p>
+        <p><strong>Cleaning Rules:</strong>
+            <ul>
+                <li><strong>Compressed Air:</strong> Use it to blow dust out of heatsinks. <strong>Hold the fans</strong> with a finger so they don't spin too fast and generate electricity (which can damage the motherboard).</li>
+                <li><strong>Isopropyl Alcohol (90%+):</strong> Use it to clean old thermal paste or oily residue. It evaporates quickly and is non-conductive.</li>
+                <li><strong>Microfiber Cloths:</strong> Avoid cotton swabs that leave lint behind.</li>
+            </ul>
+        </p>
+
+        <h3>6.2 Thermal Paste Application</h3>
+        <p>Thermal paste fills the microscopic air gaps between the CPU heat spreader and the cooler's base. Air is a terrible conductor of heat; paste is great.</p>
+        <p><strong>The Process:</strong>
+            <ol>
+                <li>Clean both surfaces with Isopropyl Alcohol.</li>
+                <li>Apply a "pea-sized" amount in the center of the CPU.</li>
+                <li>Lower the cooler straight down; the pressure will spread the paste evenly.</li>
+            </ol>
+        </p>
+
+        <h3>6.3 Cooling Strategies</h3>
+        <p><strong>Air Cooling:</strong> Uses a heatsink and fan. Reliable, cheap, and easy to maintain.</p>
+        <p><strong>Liquid Cooling (AIO):</strong> Uses a pump to move coolant to a radiator. Better for high-end CPUs, but has a point of failure (the pump).</p>
+        <p><strong>Airflow:</strong> Ensure "Positive Pressure" (more intake fans than exhaust) to prevent dust from being sucked in through every small hole in the case.</p>
+
+        <h3>6.4 Preventive Maintenance Schedule</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Frequency</th>
+                    <th>Task</th>
+                    <th>Goal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monthly</td>
+                    <td>Check for OS/Driver Updates</td>
+                    <td>Security and Stability</td>
+                </tr>
+                <tr>
+                    <td>Quarterly</td>
+                    <td>Blow out dust with compressed air</td>
+                    <td>Thermal Efficiency</td>
+                </tr>
+                <tr>
+                    <td>Yearly</td>
+                    <td>Deep clean and check cable wear</td>
+                    <td>Long-term reliability</td>
+                </tr>
+                <tr>
+                    <td>Every 2-3 Years</td>
+                    <td>Re-apply thermal paste</td>
+                    <td>Optimal cooling</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 6</h4>
+            <p><strong>Basic:</strong> Why should you hold the fans while using compressed air?</p>
+            <p><strong>Intermediate:</strong> You see "pump failure" warnings in the BIOS. What is the problem and how do you fix it?</p>
+            <p><strong>Challenge:</strong> Design a cooling layout for a case with 3 intake and 3 exhaust fans. Where should they be placed for maximum efficiency?</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 6 Summary</h3>
+            <p>Maintenance is the difference between a PC that lasts 3 years and one that lasts 10. Cleaning and thermal management are the most impactful tasks in this module.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can safely clean a PC without causing ESD or mechanical damage.</li>
+            <li>I know how to apply thermal paste and why it's necessary.</li>
+            <li>I can implement a maintenance schedule for a small office.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Module 7 -->
+    <section id="module7">
+        <h2>Module 7: Networking Basics</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Distinguish between Ethernet and Wi-Fi.</li>
+            <li>Understand IP addresses, Subnets, and Gateways.</li>
+            <li>Explain the role of DNS and Routers.</li>
+            <li>Perform basic network troubleshooting.</li>
+        </ul>
+
+        <h3>7.1 Physical Connectivity</h3>
+        <p><strong>Ethernet (Wired):</strong> Uses twisted-pair copper cables (Cat5e, Cat6). Fast, stable, and low latency. Essential for servers and gaming.</p>
+        <p><strong>Wi-Fi (Wireless):</strong> Uses radio waves (2.4GHz and 5GHz). Convenient but prone to interference from walls and other electronics.</p>
+
+        <h3>7.2 IP Addresses and Routing</h3>
+        <p>Every device on a network needs a unique identity: the <strong>IP Address</strong> (e.g., <code>192.168.1.15</code>).</p>
+        <ul>
+            <li><strong>Local IP:</strong> Your address inside your house.</li>
+            <li><strong>Public IP:</strong> Your address on the global internet (assigned by your ISP).</li>
+            <li><strong>Default Gateway:</strong> The IP of your router. It is the "door" your computer uses to leave the local network.</li>
+        </ul>
+
+        <h3>7.3 DNS (Domain Name System)</h3>
+        <p>Humans can't remember IP addresses like <code>142.250.190.46</code>, so we use names like <code>google.com</code>. The DNS is the "Phonebook of the Internet" that translates the name into the IP address.</p>
+
+        <h3>7.4 Basic Troubleshooting</h3>
+        <p>When "the internet is down," use these tools in the command prompt:</p>
+        <ol>
+            <li><code>ping 8.8.8.8</code>: Checks if you have a connection to the outside world (Google's DNS). If this works, your internet is fine.</li>
+            <li><code>ping google.com</code>: If this fails but the previous one worked, your <strong>DNS is broken</strong>.</li>
+            <li><code>ipconfig /all</code> (Windows) or <code>ifconfig</code> (Linux): Checks if your computer actually has an IP address.</li>
+        </ol>
+
+        <div class="callout warning">
+            <strong>Common Mistake:</strong> Thinking a "Slow Internet" is always the ISP's fault. Often, it's a poorly placed router or an outdated Wi-Fi driver on the PC.
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercises — Module 7</h4>
+            <p><strong>Basic:</strong> What is the difference between a Local IP and a Public IP?</p>
+            <p><strong>Intermediate:</strong> You can ping <code>8.8.8.8</code> but you cannot open <code>facebook.com</code> in your browser. What is the most likely problem?</p>
+            <p><strong>Challenge:</strong> Explain what happens (step-by-step) from the moment you type a URL in your browser until the page loads, mentioning DNS and Routing.</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Module 7 Summary</h3>
+            <p>A computer is rarely an island. Understanding how it connects to other machines via IPs and DNS allows us to solve the most common "it's not working" complaints in modern IT.</p>
+        </div>
+
+        <ul class="checklist">
+            <li>I can identify the difference between a router and a switch.</li>
+            <li>I can use <code>ping</code> to isolate a network problem.</li>
+            <li>I understand how DNS maps names to IP addresses.</li>
+        </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Final Project -->
+    <section id="finalproject">
+        <h2>Final Project: The Master Diagnosis</h2>
+        
+        <div class="callout success">
+            <strong>Project Goal:</strong> You are given a "Mystery PC" that has been deliberately sabotaged with three distinct faults (one hardware, one firmware/BIOS, and one software). Your goal is to identify all three and restore the PC to full health.
+        </div>
+
+        <h3>Project Requirements</h3>
+        <ul>
+            <li>The PC must boot successfully into the OS.</li>
+            <li>All hardware components must be recognized and running at correct speeds.</li>
+            <li>Internet connectivity must be established.</li>
+            <li>A final "Diagnosis Report" must be written.</li>
+        </ul>
+
+        <h3>Recommended Approach (Milestones)</h3>
+        <ol>
+            <li><strong>Phase 1: The Power-On:</strong> Attempt to boot. Use POST codes and LEDs to identify the first failure.</li>
+            <li><strong>Phase 2: The BIOS Audit:</strong> Enter UEFI. Check boot orders, XMP settings, and temperature.</li>
+            <li><strong>Phase 3: The OS Scan:</strong> Once booted, use Event Viewer and Device Manager to find driver or software conflicts.</li>
+            <li><strong>Phase 4: The Health Check:</strong> Run a S.M.A.R.T. test and a RAM test to ensure no "silent" hardware failure exists.</li>
+        </ol>
+
+        <h3>Student Checklist</h3>
+        <ul class="checklist">
+            <li>I have identified the hardware fault and fixed it.</li>
+            <li>I have identified the BIOS/Firmware fault and fixed it.</li>
+            <li>I have identified the software/OS fault and fixed it.</li>
+            <li>I have verified the system is stable under load.</li>
+            <li>I have documented the "Symptoms $\rightarrow$ Cause $\rightarrow$ Solution" for each fault.</li>
+        </ul>
+
+        <h3>Validation Criteria</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterion</th>
+                    <th>Pass</th>
+                    <th>Fail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>System boots in under 30 seconds</td>
+                    <td>☐</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>CPU/GPU temperatures are within normal range</td>
+                    <td>☐</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>All peripherals are recognized by the OS</td>
+                    <td>☐</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>Network connectivity is verified via ping</td>
+                    <td>☐</td>
+                    <td>☐</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Extension Ideas</h3>
+        <p>For those who finish early:
+            <ul>
+                <li><strong>Overclocking:</strong> Attempt to safely increase the CPU clock speed using the BIOS.</li>
+                <li><strong>Dual Boot:</strong> Install a second OS (e.g., Ubuntu Linux) alongside the existing one.</li>
+                <li><strong>Optimization:</strong> Create a custom script to automate the cleanup of temporary files.</li>
+            </ul>
+        </p>
+    </section>
+
+    <div class="footer">
+        End of Course Material | Computer Maintenance 2026
+    </div>
+
+</body>
+</html>

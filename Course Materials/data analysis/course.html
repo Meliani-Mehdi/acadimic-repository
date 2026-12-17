@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis: From Beginner to Intermediate</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --text-color: #2d3748;
+            --light-text: #718096;
+            --bg-color: #ffffff;
+            --code-bg: #f7fafc;
+            --code-border: #e2e8f0;
+            --exercise-bg: #ebf8ff;
+            --exercise-border: #bee3f8;
+            --warning-bg: #fffaf0;
+            --warning-border: #feebc8;
+            --success-bg: #f0fff4;
+            --success-border: #c6f6d5;
+            --margin: 2cm;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* PDF/Print Layout */
+        @page {
+            size: A4;
+            margin: var(--margin);
+        }
+
+        .page {
+            position: relative;
+            width: 210mm;
+            min-height: 297mm;
+            padding: var(--margin);
+            margin: 0 auto;
+            background: white;
+            page-break-after: always;
+        }
+
+        @media print {
+            body { background: none; }
+            .page { 
+                margin: 0; 
+                width: auto; 
+                min-height: auto; 
+                padding: 0; 
+                page-break-after: always; 
+            }
+            .no-print { display: none; }
+        }
+
+        /* Typography */
+        h1 { 
+            font-size: 32pt; 
+            color: var(--primary-color); 
+            text-align: center; 
+            margin-bottom: 1rem;
+            page-break-after: avoid;
+        }
+        h2 { 
+            font-size: 24pt; 
+            color: var(--primary-color); 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2rem; 
+            page-break-before: always;
+        }
+        h3 { 
+            font-size: 18pt; 
+            color: var(--secondary-color); 
+            margin-top: 1.5rem;
+            page-break-after: avoid;
+        }
+        h4 { 
+            font-size: 14pt; 
+            color: var(--accent-color); 
+            margin-top: 1.2rem;
+            page-break-after: avoid;
+        }
+
+        p { margin-bottom: 1rem; text-align: justify; }
+
+        /* Lists */
+        ul, ol { margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+
+        /* Components */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 297mm;
+            border: 10px double var(--primary-color);
+            padding: 2rem;
+        }
+
+        .subtitle {
+            font-size: 18pt;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .course-meta {
+            margin-top: 3rem;
+            font-size: 12pt;
+            text-align: left;
+            max-width: 600px;
+            border-top: 1px solid #ccc;
+            padding-top: 2rem;
+        }
+
+        .toc {
+            page-break-after: always;
+        }
+        .toc ul { list-style: none; padding: 0; }
+        .toc li { display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; margin-bottom: 0.5rem; }
+
+        .callout {
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid;
+            border-radius: 0 5px 5px 0;
+        }
+        .callout-info { background: var(--exercise-bg); border-color: var(--exercise-border); }
+        .callout-warning { background: var(--warning-bg); border-color: var(--warning-border); }
+        .callout-success { background: var(--success-bg); border-color: var(--success-border); }
+
+        .code-block {
+            background-color: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 5px;
+            padding: 1rem;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 10pt;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 1rem 0;
+            line-height: 1.4;
+            page-break-inside: avoid;
+        }
+
+        .exercise-box {
+            background-color: var(--exercise-bg);
+            border: 2px solid var(--exercise-border);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            page-break-inside: avoid;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+        .checklist li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .checklist li::before {
+            content: "☐ ";
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            page-break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th { background-color: var(--primary-color); color: white; }
+
+        .footer {
+            position: absolute;
+            bottom: 1cm;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 10pt;
+            color: var(--light-text);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="page">
+        <div class="cover-page">
+            <h1>Data Analysis</h1>
+            <div class="subtitle">From Beginner to Intermediate: A Comprehensive Guide to Extracting Insight from Data</div>
+            <div class="course-meta">
+                <p><strong>Level:</strong> Beginner &rarr; Intermediate</p>
+                <p><strong>Estimated Learning Time:</strong> 12-16 Weeks</p>
+                <p><strong>Prerequisites:</strong> Basic computer literacy. No prior programming experience required.</p>
+                <p><strong>Main Skills Acquired:</strong><br>
+                   - Python Programming for Data<br>
+                   - Numerical Computing with NumPy<br>
+                   - Data Manipulation with Pandas<br>
+                   - Data Cleaning & Preprocessing<br>
+                   - Statistical Analysis<br>
+                   - Data Visualization<br>
+                   - Real-world analytical workflows</p>
+            </div>
+        </div>
+        <div class="footer">Course Book &copy; 2026</div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="page toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><span>Introduction</span><span>3</span></li>
+            <li><span>Module 1: Introduction to Data Analysis</span><span>5</span></li>
+            <li><span>Module 2: Python for Data</span><span>15</span></li>
+            <li><span>Module 3: NumPy</span><span>30</span></li>
+            <li><span>Module 4: Pandas</span><span>45</span></li>
+            <li><span>Module 5: Data Cleaning</span><span>65</span></li>
+            <li><span>Module 6: Visualization</span><span>80</span></li>
+            <li><span>Module 7: Statistics</span><span>95</span></li>
+            <li><span>Module 8: Real Analysis</span><span>110</span></li>
+            <li><span>Final Project</span><span>125</span></li>
+        </ul>
+        <div class="footer">Table of Contents</div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="page">
+        <h2>Introduction</h2>
+        <p>Welcome to the <strong>Data Analysis</strong> course. In an era where we generate quintillions of bytes of data every day, the ability to analyze that data is no longer just a specialized skill for mathematicians—it is a fundamental literacy for the modern professional.</p>
+        
+        <h3>What you will learn</h3>
+        <p>This course is designed to take you from zero knowledge to a point where you can independently take a raw, "messy" dataset and turn it into a clear, actionable insight. You will learn the industry-standard toolkit: <strong>Python, NumPy, Pandas, and Matplotlib</strong>.</p>
+        
+        <h3>Why this subject matters</h3>
+        <p>Data analysis allows us to stop guessing and start knowing. Whether it's a small business owner trying to understand customer behavior, a scientist analyzing experimental results, or a software engineer monitoring system performance, data analysis provides the evidence needed to make correct decisions.</p>
+        
+        <h3>Course Outcome</h3>
+        <p>By the end of this book, you will be able to:</p>
+        <ul>
+            <li>Write Python scripts to automate data collection and processing.</li>
+            <li>Clean and restructure datasets for analysis.</li>
+            <li>Apply statistical methods to validate your findings.</li>
+            <li>Create professional visualizations that communicate complex ideas simply.</li>
+            <li>Execute a full-cycle data project from a raw CSV file to a final report.</li>
+        </ul>
+
+        <div class="callout callout-info">
+            <strong>How to use this book:</strong><br>
+            Each module is structured to move from theory to practice. 
+            <strong>Read the explanation &rarr; study the examples &rarr; avoid the common mistakes &rarr; complete the exercises.</strong> 
+            Do not skip the exercises; data analysis is a "doing" skill, not a "reading" skill.
+        </div>
+        <div class="footer">Introduction</div>
+    </div>
+
+    <!-- Module 1 -->
+    <div class="page">
+        <h2>Module 1: Introduction to Data Analysis</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Define data analysis and its core purpose.</li>
+            <li>Distinguish between structured and unstructured data.</li>
+            <li>Understand the standard data analysis workflow.</li>
+            <li>Identify common data formats (CSV, JSON, Excel).</li>
+        </ul>
+
+        <h3>What is Data Analysis?</h3>
+        <p>At its core, <strong>Data Analysis</strong> is the process of inspecting, cleaning, transforming, and modeling data with the goal of discovering useful information, informing conclusions, and supporting decision-making.</p>
+        
+        <p>It is the bridge between <em>raw data</em> (numbers, text, dates) and <em>intelligence</em> (knowledge about the world).</p>
+
+        <h3>The Data Analysis Workflow</h3>
+        <p>Professional analysts follow a repeatable cycle to ensure their results are accurate and unbiased:</p>
+        
+        <svg width="100%" height="150" viewBox="0 0 600 150">
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#1a365d" />
+                </marker>
+            </defs>
+            <!-- Step 1 -->
+            <rect x="10" y="40" width="100" height="60" rx="10" fill="#ebf8ff" stroke="#1a365d" stroke-width="2"/>
+            <text x="60" y="75" text-anchor="middle" font-family="Arial" font-size="12">1. Define Goal</text>
+            <line x1="110" y1="70" x2="130" y2="70" stroke="#1a365d" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- Step 2 -->
+            <rect x="130" y="40" width="100" height="60" rx="10" fill="#ebf8ff" stroke="#1a365d" stroke-width="2"/>
+            <text x="180" y="75" text-anchor="middle" font-family="Arial" font-size="12">2. Collect</text>
+            <line x1="230" y1="70" x2="250" y2="70" stroke="#1a365d" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- Step 3 -->
+            <rect x="250" y="40" width="100" height="60" rx="10" fill="#ebf8ff" stroke="#1a365d" stroke-width="2"/>
+            <text x="300" y="75" text-anchor="middle" font-family="Arial" font-size="12">3. Clean</text>
+            <line x1="350" y1="70" x2="370" y2="70" stroke="#1a365d" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- Step 4 -->
+            <rect x="370" y="40" width="100" height="60" rx="10" fill="#ebf8ff" stroke="#1a365d" stroke-width="2"/>
+            <text x="420" y="75" text-anchor="middle" font-family="Arial" font-size="12">4. Analyze</text>
+            <line x1="470" y1="70" x2="490" y2="70" stroke="#1a365d" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- Step 5 -->
+            <rect x="490" y="40" width="100" height="60" rx="10" fill="#ebf8ff" stroke="#1a365d" stroke-width="2"/>
+            <text x="540" y="75" text-anchor="middle" font-family="Arial" font-size="12">5. Interpret</text>
+        </svg>
+
+        <h4>1. Define Goal:</h4> What question are we answering? (e.g., "Why did sales drop in October?")<br>
+        <h4>2. Collect:</h4> Gathering raw data from databases, APIs, or files.<br>
+        <h4>3. Clean:</h4> Fixing errors, removing duplicates, and handling missing values.<br>
+        <h4>4. Analyze:</h4> Using math, stats, and tools to find patterns.<br>
+        <h4>5. Interpret:</h4> Turning patterns into a story or a business decision.
+
+        <div class="footer">Module 1: Introduction</div>
+    </div>
+
+    <div class="page">
+        <h3>Types of Data</h3>
+        <p>Before we can analyze data, we must understand what kind of data we have. Data is generally categorized by its <strong>structure</strong>.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                    <th>Tools used</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Structured</strong></td>
+                    <td>Highly organized, fits into tables (rows and columns).</td>
+                    <td>SQL Databases, Excel sheets, CSVs.</td>
+                    <td>SQL, Pandas, Excel.</td>
+                </tr>
+                <tr>
+                    <td><strong>Unstructured</strong></td>
+                    <td>No predefined format; cannot be put in a simple table.</td>
+                    <td>Emails, PDFs, Images, Video, Audio.</td>
+                    <td>NoSQL, AI/NLP, Computer Vision.</td>
+                </tr>
+                <tr>
+                    <td><strong>Semi-Structured</strong></td>
+                    <td>Contains tags or markers to separate elements.</td>
+                    <td>JSON, XML, HTML.</td>
+                    <td>Python, JSON Parsers.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Common File Formats</h3>
+        <ul>
+            <li><strong>CSV (Comma Separated Values):</strong> Plain text files where each line is a record and columns are separated by commas. The universal "language" of data.</li>
+            <li><strong>Excel (.xlsx):</strong> Binary files that support multiple sheets, formulas, and formatting. Great for humans, but slower for big data.</li>
+            <li><strong>JSON (JavaScript Object Notation):</strong> A key-value pair format. The standard for web APIs.</li>
+            <li><strong>SQL Databases:</strong> Tables stored in a database system (like PostgreSQL or MySQL) that allow for complex querying.</li>
+        </ul>
+
+        <div class="callout callout-warning">
+            <strong>Common Mistake:</strong> Beginners often try to analyze data before <em>cleaning</em> it. If you run analysis on "dirty" data (e.g., data with typos or missing values), your conclusions will be wrong. This is known as <em>"Garbage In, Garbage Out" (GIGO)</em>.
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 1</h3>
+            <p><strong>1. Understanding:</strong> Explain the difference between a CSV file and a JSON file. In what scenario would you prefer one over the other?</p>
+            <p><strong>2. Application:</strong> Imagine you are hired by a local coffee shop. They have a list of daily sales (Excel), customer feedback emails (Text), and a list of suppliers (SQL Database). Categorize these three data sources as Structured, Semi-Structured, or Unstructured.</p>
+            <p><strong>3. Challenge:</strong> Map out the "Data Analysis Workflow" for the following problem: "Determining if a new website layout increased the number of sign-ups compared to the old layout."</p>
+        </div>
+
+        <div class="footer">Module 1: Introduction</div>
+    </div>
+
+    <div class="page">
+        <h2>Module 2: Python for Data</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Set up a professional Python environment.</li>
+            <li>Master core Python data structures (Lists, Dictionaries).</li>
+            <li>Write reusable logic using Functions.</li>
+            <li>Handle external files and virtual environments.</li>
+        </ul>
+
+        <h3>Why Python for Data Analysis?</h3>
+        <p>While Excel is powerful, Python is a <strong>programming language</strong>. This means it is <em>scalable</em> and <em>reproducible</em>. If you analyze a dataset in Excel and the data changes, you have to redo your clicks. In Python, you simply run your script again.</p>
+
+        <h3>Setting Up the Environment</h3>
+        <p>To avoid "dependency hell" (where one project needs version 1.0 of a tool and another needs version 2.0), we use <strong>Virtual Environments</strong>.</p>
+
+        <div class="code-block">
+# Create a virtual environment named 'env'
+python -m venv env
+
+# Activate it (Windows)
+env\Scripts\activate
+
+# Activate it (macOS/Linux)
+source env/bin/activate
+
+# Install essential data packages
+pip install numpy pandas matplotlib
+        </div>
+
+        <h3>Core Data Structures</h3>
+        <p>In data analysis, we rarely deal with single variables. We deal with <strong>collections</strong>.</p>
+
+        <h4>1. Lists</h4>
+        <p>A list is an ordered collection of items. Use lists when you have a sequence of similar items.</p>
+        <div class="code-block">
+# A list of daily temperatures
+temps = [22.5, 21.0, 19.8, 25.2, 24.0]
+
+# Access the first item (Indexing starts at 0)
+print(temps[0]) # Output: 22.5
+
+# Add a new temperature
+temps.append(23.1)
+        </div>
+
+        <h4>2. Dictionaries</h4>
+        <p>A dictionary stores data in <strong>key-value pairs</strong>. This is the closest Python structure to a single "row" of a table.</p>
+        <div class="code-block">
+# Data for a single student
+student = {
+    "name": "Alice",
+    "age": 21,
+    "grade": "A",
+    "courses": ["Math", "Data Analysis"]
+}
+
+# Access value by key
+print(student["name"]) # Output: Alice
+        </div>
+
+        <div class="footer">Module 2: Python for Data</div>
+    </div>
+
+    <div class="page">
+        <h3>Functions and Logic</h3>
+        <p>Functions allow you to encapsulate a specific analysis step so you can reuse it across different datasets.</p>
+
+        <div class="code-block">
+def calculate_average(numbers):
+    """Calculates the arithmetic mean of a list of numbers."""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+# Usage
+monthly_sales = [1200, 1500, 1100, 1800]
+avg = calculate_average(monthly_sales)
+print(f"The average sale is: ${avg}")
+        </div>
+
+        <h3>File Handling</h3>
+        <p>Most data exists in external files. Python's <code>with open()</code> statement is the safest way to read files because it closes the file automatically, even if an error occurs.</p>
+
+        <div class="code-block">
+# Reading a simple text file
+with open("data.txt", "r") as file:
+    content = file.read()
+    print(content)
+
+# Reading and writing to a file
+with open("output.txt", "w") as file:
+    file.write("Analysis Complete: Results saved.")
+        </div>
+
+        <div class="callout callout-warning">
+            <strong>Common Mistake:</strong> Forgetting to activate the virtual environment. If you install packages globally, you will eventually encounter version conflicts that are very difficult to fix. Always <code>source env/bin/activate</code> first.
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 2</h3>
+            <p><strong>1. Understanding:</strong> What is the main difference between a List and a Dictionary? Give an example of when you would use each.</p>
+            <p><strong>2. Application:</strong> Write a function called <code>filter_outliers(data, threshold)</code> that takes a list of numbers and returns a new list containing only numbers smaller than the threshold.</p>
+            <p><strong>3. Practical:</strong> Create a text file named <code>expenses.txt</code> where each line contains an expense and its value (e.g., "Coffee, 5.00"). Write a Python script to read this file and calculate the total sum of all expenses.</p>
+        </div>
+
+        <div class="footer">Module 2: Python for Data</div>
+    </div>
+
+    <!-- Module 3 -->
+    <div class="page">
+        <h2>Module 3: NumPy</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the difference between Python lists and NumPy arrays.</li>
+            <li>Perform vectorization for high-performance calculations.</li>
+            <li>Implement basic statistics using NumPy functions.</li>
+            <li>Master array indexing and slicing.</li>
+        </ul>
+
+        <h3>Introduction to NumPy</h3>
+        <p><strong>NumPy</strong> (Numerical Python) is the foundation of almost every data science library in Python. While Python lists are flexible, they are slow for mathematical operations. NumPy introduces the <strong>ndarray</strong> (n-dimensional array), which is stored contiguously in memory, making it incredibly fast.</p>
+
+        <div class="callout callout-info">
+            <strong>Why NumPy?</strong> A NumPy array can perform a calculation on 1 million items in a fraction of the time a Python <code>for</code> loop would take. This is called <strong>Vectorization</strong>.
+        </div>
+
+        <h3>Creating Arrays</h3>
+        <div class="code-block">
+import numpy as np
+
+# Create a 1D array
+arr1 = np.array([1, 2, 3, 4, 5])
+
+# Create a 2D array (Matrix)
+matrix = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+# Create an array of zeros or ones
+zeros = np.zeros((3, 4)) # 3 rows, 4 columns
+        </div>
+
+        <h3>Vectorization vs. Loops</h3>
+        <p>In standard Python, to multiply every number in a list by 2, you need a loop. In NumPy, you simply multiply the array.</p>
+
+        <div class="code-block">
+# Python List way (Slow)
+prices = [10, 20, 30]
+doubled_prices = [p * 2 for p in prices]
+
+# NumPy way (Fast & Clean)
+np_prices = np.array([10, 20, 30])
+doubled_np_prices = np_prices * 2 
+# Output: array([20, 40, 60])
+        </div>
+
+        <div class="footer">Module 3: NumPy</div>
+    </div>
+
+    <div class="page">
+        <h3>Indexing and Slicing</h3>
+        <p>NumPy allows you to extract specific parts of your data using a powerful slicing syntax: <code>[start:stop:step]</code>.</p>
+
+        <div class="code-block">
+data = np.array([10, 20, 30, 40, 50])
+
+print(data[1:4]) # Elements from index 1 to 3 -> [20, 30, 40]
+print(data[::-1]) # Reverse the array -> [50, 40, 30, 20, 10]
+
+# 2D Slicing [row_slice, col_slice]
+matrix = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+print(matrix[0:2, 1:3]) # First two rows, columns 1 and 2
+        </div>
+
+        <h3>Basic Statistics</h3>
+        <p>NumPy provides built-in methods to analyze arrays instantly.</p>
+        <div class="code-block">
+sales = np.array([150, 200, 120, 300, 250])
+
+print(np.mean(sales))   # Average: 204.0
+print(np.median(sales)) # Middle value: 200.0
+print(np.std(sales))     # Standard Deviation: 62.6
+print(np.sum(sales))     # Total: 1020
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 3</h3>
+            <p><strong>1. Understanding:</strong> Explain what "vectorization" is and why it is preferred over Python loops for large datasets.</p>
+            <p><strong>2. Application:</strong> Create a 5x5 NumPy array of random integers between 1 and 100. Calculate the mean of the second column only.</p>
+            <p><strong>3. Practical:</strong> You have a NumPy array of sensor readings. Some readings are "glitches" (values over 1000). Write a line of code using <strong>boolean indexing</strong> to replace all values greater than 1000 with the number 0.</p>
+        </div>
+
+        <div class="footer">Module 3: NumPy</div>
+    </div>
+
+    <!-- Module 4 -->
+    <div class="page">
+        <h2>Module 4: Pandas</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Distinguish between Series and DataFrames.</li>
+            <li>Import data from CSV and Excel files.</li>
+            <li>Filter, sort, and slice data efficiently.</li>
+            <li>Perform grouping and aggregation for summary reports.</li>
+            <li>Merge multiple datasets into one.</li>
+        </ul>
+
+        <h3>The Core of Data Analysis: The DataFrame</h3>
+        <p>If NumPy is for numbers, <strong>Pandas</strong> is for tables. A Pandas <strong>DataFrame</strong> is essentially a digital spreadsheet. It consists of two primary objects:</p>
+        <ul>
+            <li><strong>Series:</strong> A single column of data.</li>
+            <li><strong>DataFrame:</strong> A collection of Series (the whole table).</li>
+        </ul>
+
+        <div class="code-block">
+import pandas as pd
+
+# Creating a DataFrame from a dictionary
+data = {
+    "Product": ["Apple", "Banana", "Cherry"],
+    "Price": [1.2, 0.5, 2.5],
+    "Stock": [100, 200, 50]
+}
+df = pd.DataFrame(data)
+print(df)
+        </div>
+
+        <h3>Loading Datasets</h3>
+        <p>Pandas can read almost any format. The most common are <code>read_csv()</code> and <code>read_excel()</code>.</p>
+        <div class="code-block">
+# Load a CSV
+df = pd.read_csv("sales_data.csv")
+
+# Look at the first 5 rows
+print(df.head())
+
+# Get a summary of columns and data types
+print(df.info())
+
+# Get statistical summary of numerical columns
+print(df.describe())
+        </div>
+
+        <h3>Filtering and Sorting</h3>
+        <p>Filtering allows you to zoom in on the data that actually matters.</p>
+        <div class="code-block">
+# Filter: Only products with price > 1.0
+expensive_products = df[df["Price"] > 1.0]
+
+# Filter: Multiple conditions (Price > 1.0 AND Stock < 100)
+rare_expensive = df[(df["Price"] > 1.0) & (df["Stock"] < 100)]
+
+# Sorting
+sorted_df = df.sort_values(by="Price", ascending=False)
+        </div>
+
+        <div class="footer">Module 4: Pandas</div>
+    </div>
+
+    <div class="page">
+        <h3>Grouping and Aggregation</h3>
+        <p>This is where "analysis" actually happens. Grouping allows you to collapse data into categories to find trends.</p>
+        <div class="code-block">
+# Example dataset: Sales by Region
+data = {
+    "Region": ["North", "North", "South", "South", "East", "East"],
+    "Sales": [100, 150, 200, 50, 300, 200]
+}
+df = pd.DataFrame(data)
+
+# Find total sales per region
+regional_totals = df.groupby("Region")["Sales"].sum()
+print(regional_totals)
+
+# Find average sales per region
+regional_avg = df.groupby("Region")["Sales"].mean()
+        </div>
+
+        <h3>Merging Datasets</h3>
+        <p>Often, data is split across files. You can join them using a common "Key" column, similar to a VLOOKUP in Excel or a JOIN in SQL.</p>
+        <div class="code-block">
+# df1: Customer names and IDs
+# df2: Customer IDs and Purchase amounts
+merged_df = pd.merge(df1, df2, on="CustomerID")
+        </div>
+
+        <div class="callout callout-warning">
+            <strong>Common Mistake:</strong> Modifying the original DataFrame by accident. Use <code>df.copy()</code> if you want to experiment with a subset of data without ruining the main dataset.
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 4</h3>
+            <p><strong>1. Understanding:</strong> What is the difference between <code>df.loc[]</code> and <code>df.iloc[]</code>?</p>
+            <p><strong>2. Application:</strong> Given a DataFrame of employees (Name, Department, Salary), write the code to find the average salary for each department.</p>
+            <p><strong>3. Practical:</strong> Download any public CSV dataset (e.g., from Kaggle). Write a script to: 1) Load the data, 2) Filter for a specific category, 3) Sort by a numerical value, and 4) Save the result to a new CSV file.</p>
+        </div>
+
+        <div class="footer">Module 4: Pandas</div>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="page">
+        <h2>Module 5: Data Cleaning</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Identify and handle missing data (NaN).</li>
+            <li>Detect and remove duplicate records.</li>
+            <li>Correct invalid values and data type mismatches.</li>
+            <li>Identify and manage outliers.</li>
+            <li>Normalize data for consistent analysis.</li>
+        </ul>
+
+        <h3>The Reality of Data</h3>
+        <p>In textbooks, data is clean. In the real world, data is "dirty." You will find missing dates, names spelled three different ways, and numbers that are physically impossible (e.g., a person's age listed as -5).</p>
+
+        <h3>Handling Missing Data</h3>
+        <p>Pandas represents missing values as <code>NaN</code> (Not a Number). You have three main choices:</p>
+        <ol>
+            <li><strong>Drop:</strong> Remove the row entirely. Use this if the missing data is too significant to guess.</li>
+            <li><strong>Fill (Imputation):</strong> Replace <code>NaN</code> with a constant, the mean, or the median.</li>
+            <li><strong>Flag:</strong> Keep the <code>NaN</code> but create a new column indicating the value was missing.</li>
+        </ol>
+
+        <div class="code-block">
+# Check for missing values
+print(df.isnull().sum())
+
+# Option 1: Drop rows with any missing value
+df_cleaned = df.dropna()
+
+# Option 2: Fill missing values with the mean of the column
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+        </div>
+
+        <h3>Duplicates and Data Types</h3>
+        <p>Duplicates skew results (e.g., counting the same sale twice). Incorrect data types prevent calculations (e.g., trying to sum a column that is stored as "Text" instead of "Float").</p>
+        <div class="code-block">
+# Remove duplicates
+df = df.drop_duplicates()
+
+# Fix data types (Convert 'Price' column from string to float)
+df["Price"] = df["Price"].astype(float)
+        </div>
+
+        <div class="footer">Module 5: Data Cleaning</div>
+    </div>
+
+    <div class="page">
+        <h3>Outliers and Normalization</h3>
+        <p>An <strong>outlier</strong> is a data point that differs significantly from other observations. One billionaire in a room of 10 teachers will make the "average income" look like $100 million.</p>
+
+        <h4>Dealing with Outliers:</h4>
+        <ul>
+            <li><strong>Removal:</strong> If the outlier is a measurement error.</li>
+            <li><strong>Transformation:</strong> Use the Logarithm of the value to reduce the impact.</li>
+            <li><strong>Capping:</strong> Replace values above the 99th percentile with the 99th percentile value.</li>
+        </ul>
+
+        <h3>Normalization</h3>
+        <p>When comparing two different scales (e.g., Age 0-100 vs. Annual Income 0-1,000,000), the Income will dominate any mathematical model. Normalization scales everything to a range between 0 and 1.</p>
+        <div class="code-block">
+# Simple Min-Max Normalization
+df["Normalized_Income"] = (df["Income"] - df["Income"].min()) / (df["Income"].max() - df["Income"].min())
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 5</h3>
+            <p><strong>1. Understanding:</strong> When is it better to <code>dropna()</code> rather than <code>fillna()</code>?</p>
+            <p><strong>2. Application:</strong> You have a dataset where the "City" column has entries like "New York", "new york", and "NEW YORK". Write a Pandas line of code to make them all consistent (e.g., all lowercase).</p>
+            <p><strong>3. Practical:</strong> Create a small DataFrame with 10 rows. Intentionally include two duplicates, three <code>NaN</code> values, and one extreme outlier. Write a cleaning pipeline that fixes all three issues.</p>
+        </div>
+
+        <div class="footer">Module 5: Data Cleaning</div>
+    </div>
+
+    <!-- Module 6 -->
+    <div class="page">
+        <h2>Module 6: Visualization</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Create basic plots using Matplotlib.</li>
+            <li>Choose the right chart for the right data type.</li>
+            <li>Customize axes, labels, and legends for professional reports.</li>
+            <li>Interpret trends through visual patterns.</li>
+        </ul>
+
+        <h3>Why Visualize?</h3>
+        <p>The human brain processes images 60,000 times faster than text. A table of 1,000 rows is noise; a line chart of those same 1,000 rows is a story.</p>
+
+        <h3>Matplotlib Basics</h3>
+        <p>Matplotlib is the standard plotting library. The most common interface is <code>pyplot</code>.</p>
+        <div class="code-block">
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [10, 24, 36, 40, 52]
+
+plt.figure(figsize=(8, 5))
+plt.plot(x, y, color='blue', marker='o', linestyle='--')
+plt.title("Growth Over Time")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.grid(True)
+plt.show()
+        </div>
+
+        <h3>Choosing the Right Chart</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Chart Type</th>
+                    <th>Best Used For...</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Line Chart</strong></td>
+                    <td>Trends over time (Temporal data).</td>
+                    <td>Stock prices over a year.</td>
+                </tr>
+                <tr>
+                    <td><strong>Bar Chart</strong></td>
+                    <td>Comparing categories.</td>
+                    <td>Sales per region.</td>
+                </tr>
+                <tr>
+                    <td><strong>Histogram</strong></td>
+                    <td>Distribution of a single variable.</td>
+                    <td>Age groups of customers.</td>
+                </tr>
+                <tr>
+                    <td><strong>Scatter Plot</strong></td>
+                    <td>Relationship between two variables.</td>
+                    <td>Height vs. Weight.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">Module 6: Visualization</div>
+    </div>
+
+    <div class="page">
+        <h3>Advanced Visuals</h3>
+        <div class="code-block">
+# Bar Chart Example
+categories = ['A', 'B', 'C']
+values = [45, 70, 30]
+plt.bar(categories, values, color='skyblue')
+plt.show()
+
+# Histogram Example (Distribution)
+ages = [22, 25, 22, 30, 35, 40, 22, 25, 50, 60]
+plt.hist(ages, bins=5, edgecolor='black')
+plt.show()
+        </div>
+
+        <div class="callout callout-warning">
+            <strong>Common Mistake:</strong> Overloading a chart. Adding too many colors, 3D effects, or 10 different lines makes a chart unreadable. <em>Simplicity is the ultimate sophistication.</em>
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 6</h3>
+            <p><strong>1. Understanding:</strong> You want to show the correlation between "Hours Studied" and "Exam Score". Which chart is most appropriate?</p>
+            <p><strong>2. Application:</strong> Using a Pandas DataFrame, plot a bar chart of "Average Sales per Category". Ensure the bars are sorted from highest to lowest.</p>
+            <p><strong>3. Practical:</strong> Create a "Dashboard" figure with 2 subplots (one line chart and one scatter plot) in a single image using <code>plt.subplots()</code>.</p>
+        </div>
+
+        <div class="footer">Module 6: Visualization</div>
+    </div>
+
+    <!-- Module 7 -->
+    <div class="page">
+        <h2>Module 7: Statistics</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Calculate and interpret Central Tendency (Mean, Median, Mode).</li>
+            <li>Understand Dispersion (Variance, Standard Deviation).</li>
+            <li>Measure the strength of relationships using Correlation.</li>
+            <li>Identify basic probability distributions.</li>
+        </ul>
+
+        <h3>Central Tendency</h3>
+        <p>Central tendency is a single value that attempts to describe a set of data by identifying the central position within that set.</p>
+        <ul>
+            <li><strong>Mean:</strong> The average. (Sum of all / count). <em>Sensitive to outliers.</em></li>
+            <li><strong>Median:</strong> The middle value when sorted. <em>Robust to outliers.</em></li>
+            <li><strong>Mode:</strong> The most frequent value. Great for categorical data.</li>
+        </ul>
+
+        <div class="code-block">
+import numpy as np
+data = [10, 12, 12, 13, 100] # 100 is an outlier
+
+print(np.mean(data))   # 29.4 (Misleading!)
+print(np.median(data)) # 12.0 (Accurate representation)
+        </div>
+
+        <h3>Dispersion: How "Spread Out" is the Data?</h3>
+        <p>Two datasets can have the same mean but be completely different.</p>
+        <ul>
+            <li><strong>Variance:</strong> The average of the squared differences from the Mean.</li>
+            <li><strong>Standard Deviation (Std Dev):</strong> The square root of variance. It tells you, on average, how far each point is from the mean.</li>
+        </ul>
+        <div class="callout callout-info">
+            <strong>Rule of Thumb:</strong> In a normal distribution, roughly 68% of data falls within 1 Std Dev, and 95% falls within 2 Std Devs.
+        </div>
+
+        <div class="footer">Module 7: Statistics</div>
+    </div>
+
+    <div class="page">
+        <h3>Correlation</h3>
+        <p>Correlation measures the linear relationship between two variables. It is expressed as a number between <strong>-1 and 1</strong>.</p>
+        <ul>
+            <li><strong>1.0:</strong> Perfect positive correlation (both go up together).</li>
+            <li><strong>0.0:</strong> No linear relationship.</li>
+            <li><strong>-1.0:</strong> Perfect negative correlation (one goes up, other goes down).</li>
+        </ul>
+
+        <div class="code-block">
+# Correlation in Pandas
+correlation = df["Study_Hours"].corr(df["Exam_Score"])
+print(f"Correlation: {correlation:.2f}")
+        </div>
+
+        <div class="callout callout-warning">
+            <strong>CRITICAL WARNING:</strong> <em>Correlation does not imply Causation.</em> Just because ice cream sales and shark attacks both increase in July doesn't mean ice cream causes shark attacks. They are both caused by a third variable: Warm Weather.
+        </div>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 7</h3>
+            <p><strong>1. Understanding:</strong> If a dataset has a very high Standard Deviation, what does that tell you about the data points relative to the mean?</p>
+            <p><strong>2. Application:</strong> Given two lists, X and Y, calculate the correlation coefficient using NumPy or Pandas. Interpret if the relationship is strong or weak.</p>
+            <p><strong>3. Practical:</strong> Find a dataset with at least two numerical columns. Calculate the mean, median, and std dev for both. Identify if there are any outliers based on the distance from the mean.</p>
+        </div>
+
+        <div class="footer">Module 7: Statistics</div>
+    </div>
+
+    <!-- Module 8 -->
+    <div class="page">
+        <h2>Module 8: Real Analysis</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Translate a business problem into an analytical question.</li>
+            <li>Conduct Exploratory Data Analysis (EDA).</li>
+            <li>Connect patterns to actionable conclusions.</li>
+            <li>Communicate findings to non-technical stakeholders.</li>
+        </ul>
+
+        <h3>The Analytical Mindset</h3>
+        <p>The most technical skills are useless if you don't know <em>what to ask</em>. Analysis starts with a hypothesis.</p>
+        <p><strong>Bad Question:</strong> "What happened to sales?" (Too broad).<br>
+        <strong>Good Question:</strong> "Did the 10% discount in October lead to a significant increase in total profit, or did it just increase volume while lowering margins?"</p>
+
+        <h3>Exploratory Data Analysis (EDA)</h3>
+        <p>EDA is the process of "getting to know" your data before applying complex models. A standard EDA checklist includes:</p>
+        <ol>
+            <li><strong>Shape check:</strong> How many rows/columns?</li>
+            <li><strong>Missing check:</strong> Where are the holes in the data?</li>
+            <li><strong>Distribution check:</strong> Are the values skewed? (Histograms).</li>
+            <li><strong>Relationship check:</strong> Do these variables move together? (Scatter plots).</li>
+        </ol>
+
+        <h3>Drawing Conclusions</h3>
+        <p>A conclusion must be backed by evidence. Use the <strong>"Observation &rarr; Interpretation &rarr; Action</strong>" framework:</p>
+        <ul>
+            <li><strong>Observation:</strong> "Sales of Product A peak every Tuesday."</li>
+            <li><strong>Interpretation:</strong> "Customers likely shop for this product at the start of the work week."</li>
+            <li><strong>Action:</strong> "Run a promotion on Monday evenings to capture this demand."</li>
+        </ul>
+
+        <div class="footer">Module 8: Real Analysis</div>
+    </div>
+
+    <div class="page">
+        <h3>Communicating Results</h3>
+        <p>Your boss does not want to see your Python code; they want to see the <em>answer</em>. When presenting:</p>
+        <ul>
+            <li><strong>Lead with the answer:</strong> Put the most important finding first.</li>
+            <li><strong>Use visuals, not tables:</strong> A chart is more persuasive than a grid of numbers.</li>
+            <li><strong>Avoid jargon:</strong> Say "average" instead of "arithmetic mean."</li>
+            <li><strong>Be honest about limitations:</strong> "The data is limited to the North region, so these results may not apply globally."</li>
+        </ul>
+
+        <div class="exercise-box">
+            <h3>Exercises: Module 8</h3>
+            <p><strong>1. Understanding:</strong> What is the primary goal of Exploratory Data Analysis (EDA)?</p>
+            <p><strong>2. Application:</strong> You observe that "Users who use the mobile app have a 20% higher retention rate than web users." Write an <em>Interpretation</em> and a suggested <em>Action</em> for this observation.</p>
+            <p><strong>3. Practical:</strong> Take a dataset from a previous module. Write a 3-slide presentation outline (Bullet points) that summarizes your findings for a manager who has never used Python.</p>
+        </div>
+
+        <div class="footer">Module 8: Real Analysis</div>
+    </div>
+
+    <!-- Final Project -->
+    <div class="page">
+        <h2>Final Project: End-to-End Data Analysis</h2>
+        
+        <div class="callout callout-success">
+            <strong>Project Goal:</strong> Demonstrate your ability to handle a raw dataset, clean it, analyze it, and present a conclusion.
+        </div>
+
+        <h3>Project Description</h3>
+        <p>You are a Consultant hired by a company to analyze their performance data. You will be provided with (or must find) a real-world dataset (e.g., E-commerce sales, World Health stats, or Movie ratings).</p>
+
+        <h3>Requirements</h3>
+        <ul>
+            <li><strong>Environment:</strong> Use a Python virtual environment.</li>
+            <li><strong>Data:</strong> Use a dataset with at least 1,000 rows and 5 columns.</li>
+            <li><strong>Pipeline:</strong> Your code must follow the full workflow: Load &rarr; Clean &rarr; Analyze &rarr; Visualize.</li>
+        </ul>
+
+        <h3>Step-by-Step Milestones</h3>
+        <ol>
+            <li><strong>Phase 1: Setup & EDA</strong><br>
+                - Load the data into Pandas.<br>
+                - Print <code>info()</code> and <code>describe()</code>.<br>
+                - Identify missing values and duplicates.</li>
+            <li><strong>Phase 2: The Cleaning</strong><br>
+                - Handle missing values (fill or drop).<br>
+                - Correct data types.<br>
+                - Remove extreme outliers.</li>
+            <li><strong>Phase 3: Deep Analysis</strong><br>
+                - Create at least 3 "Analytical Questions" (Hypotheses).<br>
+                - Use <code>groupby()</code> and <code>corr()</code> to find answers.</li>
+            <li><strong>Phase 4: Visualization</strong><br>
+                - Create 3 professional charts (Line, Bar, and Scatter).<br>
+                - Ensure all charts have titles and axis labels.</li>
+            <li><strong>Phase 5: The Report</strong><br>
+                - Write a short summary of the 3 main insights discovered.</li>
+        </ol>
+
+        <h3>Validation Criteria</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterion</th>
+                    <th>Expectation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Technical Accuracy</td>
+                    <td>Code runs without errors and produces logical results.</td>
+                </tr>
+                <tr>
+                    <td>Cleaning</td>
+                    <td>No <code>NaN</code> values remain in critical columns.</td>
+                </tr>
+                <tr>
+                    <td>Insights</td>
+                    <td>Conclusions are supported by a specific chart or statistic.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">Final Project</div>
+    </div>
+
+    <div class="page">
+        <h2>Course Summary & Checklist</h2>
+        <p>Congratulations! You have completed the Data Analysis course. You have transitioned from understanding the basics of data to executing a professional analysis pipeline.</p>
+
+        <h3>Final Knowledge Checklist</h3>
+        <ul class="checklist">
+            <li>I can distinguish between structured and unstructured data.</li>
+            <li>I can set up a Python virtual environment and install packages.</li>
+            <li>I can use NumPy for fast numerical operations.</li>
+            <li>I can manipulate tables using Pandas (Filtering, Grouping, Merging).</li>
+            <li>I can clean "dirty" data (NaNs, Outliers, Duplicates).</li>
+            <li>I can choose the correct chart for different data types.</li>
+            <li>I can interpret Mean, Median, and Standard Deviation.</li>
+            <li>I can calculate Correlation and understand that it isn't Causation.</li>
+            <li>I can perform a full EDA (Exploratory Data Analysis).</li>
+            <li>I can communicate technical findings to a non-technical audience.</li>
+        </ul>
+
+        <div class="callout callout-info">
+            <strong>What's Next?</strong><br>
+            Data Analysis is the gateway to <strong>Machine Learning</strong> and <strong>Data Science</strong>. If you enjoyed this course, your next steps should be learning <em>Scikit-Learn</em> for predictive modeling and <em>SQL</em> for advanced database management.
+        </div>
+
+        <div class="footer">Course Summary</div>
+    </div>
+
+</body>
+</html>

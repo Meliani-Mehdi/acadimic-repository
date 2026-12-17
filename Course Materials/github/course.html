@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Git & GitHub: The Complete Professional Guide</title>
+    <style>
+        :root {
+            --primary-color: #24292e;
+            --secondary-color: #0366d6;
+            --accent-color: #f6f8fa;
+            --border-color: #d1d5da;
+            --text-color: #24292e;
+            --text-muted: #586069;
+            --code-bg: #f6f8fa;
+            --success-color: #28a745;
+            --warning-color: #d73a49;
+            --page-width: 210mm;
+            --page-height: 297mm;
+            --margin: 20mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        /* PDF / Print Layout */
+        @page {
+            size: A4;
+            margin: var(--margin);
+        }
+
+        .page {
+            width: var(--page-width);
+            min-height: var(--page-height);
+            margin: 0 auto;
+            padding: var(--margin);
+            position: relative;
+            background: white;
+            page-break-after: always;
+        }
+
+        .print-only { display: none; }
+        @media print {
+            .print-only { display: block; }
+            body { background: none; }
+            .page { margin: 0; border: none; box-shadow: none; }
+        }
+
+        /* Typography */
+        h1 { font-size: 32pt; color: var(--primary-color); margin-bottom: 0.5em; line-height: 1.2; }
+        h2 { font-size: 24pt; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; margin-top: 1.5em; page-break-before: always; }
+        h3 { font-size: 18pt; color: var(--secondary-color); margin-top: 1.2em; }
+        h4 { font-size: 14pt; color: var(--primary-color); margin-top: 1em; }
+        p { margin-bottom: 1em; font-size: 11pt; text-align: justify; }
+
+        /* Layout Elements */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: var(--page-height);
+            border: 10px double var(--primary-color);
+            padding: 40px;
+        }
+
+        .cover-subtitle { font-size: 18pt; color: var(--text-muted); margin-bottom: 2em; }
+        .cover-meta { font-size: 12pt; margin-top: 3em; text-align: left; width: 100%; max-width: 500px; }
+        .cover-meta-item { margin-bottom: 8px; }
+        .cover-meta-label { font-weight: bold; }
+
+        .toc { page-break-after: always; }
+        .toc ul { list-style: none; padding: 0; }
+        .toc li { margin-bottom: 8px; font-size: 12pt; display: flex; justify-content: space-between; border-bottom: 1px dotted var(--border-color); }
+        .toc a { text-decoration: none; color: var(--text-color); }
+
+        /* Callouts */
+        .callout {
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 5px solid;
+            border-radius: 4px;
+            background-color: var(--accent-color);
+            page-break-inside: avoid;
+        }
+        .callout.info { border-color: var(--secondary-color); }
+        .callout.warning { border-color: var(--warning-color); background-color: #fff5f5; }
+        .callout.success { border-color: var(--success-color); background-color: #f0fff4; }
+        .callout-title { font-weight: bold; margin-bottom: 5px; display: block; text-transform: uppercase; font-size: 10pt; }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 10pt;
+            margin-bottom: 1.5em;
+            page-break-inside: avoid;
+        }
+        code {
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            background-color: var(--code-bg);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 95%;
+        }
+
+        /* Exercise Blocks */
+        .exercise-box {
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+        .exercise-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 13pt;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .checklist li {
+            margin-bottom: 10px;
+            font-size: 11pt;
+            display: flex;
+            align-items: flex-start;
+        }
+        .checklist li::before {
+            content: "☐";
+            margin-right: 10px;
+            font-size: 14pt;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+            font-size: 10pt;
+        }
+        th { background-color: var(--accent-color); font-weight: bold; }
+
+        /* Diagrams */
+        .diagram-container {
+            text-align: center;
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+        .diagram-caption {
+            font-style: italic;
+            font-size: 10pt;
+            color: var(--text-muted);
+            margin-top: 10px;
+            display: block;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20mm;
+            right: 20mm;
+            font-size: 10pt;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="page">
+        <div class="cover-page">
+            <h1>Git & GitHub</h1>
+            <div class="cover-subtitle">The Complete Professional Guide to Version Control and Collaborative Development</div>
+            <p>A comprehensive textbook designed to take students from absolute beginners to professional-level proficiency in Git and GitHub workflows.</p>
+            
+            <div class="cover-meta">
+                <div class="cover-meta-item"><span class="cover-meta-label">Level:</span> Beginner to Intermediate</div>
+                <div class="cover-meta-item"><span class="cover-meta-label">Estimated Learning Time:</span> 40 - 60 Hours</div>
+                <div class="cover-meta-item"><span class="cover-meta-label">Prerequisites:</span> Basic familiarity with a computer and a terminal/command line</div>
+                <div class="cover-meta-item"><span class="cover-meta-label">Main Skills:</span> Version Control, Branching Strategies, Remote Collaboration, Professional Workflow Management</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="page toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#mod1">Module 1: Version Control</a></li>
+            <li><a href="#mod2">Module 2: Git Fundamentals</a></li>
+            <li><a href="#mod3">Module 3: Branching</a></li>
+            <li><a href="#mod4">Module 4: Remote Repositories</a></li>
+            <li><a href="#mod5">Module 5: Collaboration</a></li>
+            <li><a href="#mod6">Module 6: Advanced Git</a></li>
+            <li><a href="#mod7">Module 7: Professional Workflow</a></li>
+            <li><a href="#final">Final Project: Collaborative GitHub Project</a></li>
+        </ul>
+        <div class="footer">1</div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="page" id="intro">
+        <h2>Introduction</h2>
+        <p>Welcome to the <strong>Git & GitHub Professional Guide</strong>. In the modern era of software development, writing code is only half the battle. The other half is managing that code—tracking changes, collaborating with team members, and ensuring that you can recover from mistakes without losing days of work.</p>
+        
+        <h3>What You Will Learn</h3>
+        <p>By the end of this course, you will be proficient in using Git for local version control and GitHub for remote collaboration. You will move from creating your first commit to managing complex merge conflicts and implementing professional workflows used by engineers at the world's leading tech companies.</p>
+        
+        <h3>Why This Matters</h3>
+        <p>Imagine working on a project with five other people. Without version control, you would be emailing files back and forth, manually merging changes, and constantly overwriting each other's work. Git solves this by creating a chronological history of every change made to every file in your project.</p>
+        
+        <div class="callout info">
+            <span class="callout-title">How to Use This Book</span>
+            <p>This book is designed for active learning. Each module follows a strict pedagogical path: <strong>Concept $\rightarrow$ Explanation $\rightarrow$ Example $\rightarrow$ Common Pitfalls $\rightarrow$ Exercises</strong>. Do not skip the exercises; the "muscle memory" of typing commands is essential to mastering Git.</p>
+        </div>
+        <div class="footer">2</div>
+    </div>
+
+    <!-- Module 1 -->
+    <div class="page" id="mod1">
+        <h2>Module 1: Version Control</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the core purpose of Version Control Systems (VCS).</li>
+            <li>Distinguish between Git (the tool) and GitHub (the platform).</li>
+            <li>Understand the conceptual model of a "Repository".</li>
+        </ul>
+
+        <h3>Why Version Control?</h3>
+        <p>Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later. If you have ever saved a document as <code>Project_v1.doc</code>, <code>Project_v2_Final.doc</code>, and <code>Project_v2_Final_ACTUALLY_FINAL.doc</code>, you have been attempting a primitive form of version control.</p>
+        
+        <p>Professional VCS allows you to:</p>
+        <ul>
+            <li><strong>Revert changes:</strong> Go back to a state where the code worked.</li>
+            <li><strong>Experiment:</strong> Create a "branch" to try a new feature without breaking the main product.</li>
+            <li><strong>Audit:</strong> See exactly who changed which line of code and why.</li>
+        </ul>
+
+        <h3>Git vs. GitHub</h3>
+        <p>One of the most common points of confusion for beginners is the difference between Git and GitHub. They are not the same thing.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Git</th>
+                    <th>GitHub</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>What is it?</strong></td>
+                    <td>A local software tool (CLI)</td>
+                    <td>A cloud-based hosting service</td>
+                </tr>
+                <tr>
+                    <td><strong>Installation</strong></td>
+                    <td>Installed on your local machine</td>
+                    <td>Accessed via a web browser</td>
+                </tr>
+                <tr>
+                    <td><strong>Function</strong></td>
+                    <td>Manages history and versions</td>
+                    <td>Hosts Git repositories & adds social features</td>
+                </tr>
+                <tr>
+                    <td><strong>Internet Required?</strong></td>
+                    <td>No (works entirely offline)</td>
+                    <td>Yes (to push/pull data)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>The Repository Concept</h3>
+        <p>A <strong>Repository</strong> (or "repo") is essentially a project folder that Git is tracking. Unlike a normal folder, a Git repository contains a hidden <code>.git</code> directory. This directory is the "brain" of the repo—it stores every single version of every file ever committed.</p>
+
+        <div class="diagram-container">
+            <svg width="400" height="200" viewBox="0 0 400 200">
+                <rect x="20" y="40" width="360" height="120" rx="10" fill="#f6f8fa" stroke="#d1d5da" stroke-width="2"/>
+                <text x="200" y="70" text-anchor="middle" font-weight="bold" fill="#24292e">Project Repository</text>
+                <rect x="50" y="85" width="120" height="40" rx="5" fill="#fff" stroke="#d1d5da" stroke-width="1"/>
+                <text x="110" y="110" text-anchor="middle" font-size="12">src/main.js</text>
+                <rect x="230" y="85" width="120" height="40" rx="5" fill="#fff" stroke="#d1d5da" stroke-width="1"/>
+                <text x="290" y="110" text-anchor="middle" font-size="12">README.md</text>
+                <rect x="140" y="85" width="60" height="40" rx="5" fill="#ffeef0" stroke="#d73a49" stroke-width="1"/>
+                <text x="170" y="110" text-anchor="middle" font-size="12" font-weight="bold">.git</text>
+            </svg>
+            <span class="diagram-caption">Figure 1.1: The structure of a Git Repository. The .git folder stores the entire history.</span>
+        </div>
+
+        <div class="exercise-box">
+            <span class="exercise-title">Exercise 1 — Understanding</span>
+            <p>Explain in your own words: if you delete the <code>.git</code> folder from a project, what happens to your files? What happens to the history of those files?</p>
+        </div>
+
+        <div class="footer">3</div>
+    </div>
+
+    <!-- Module 2 -->
+    <div class="page" id="mod2">
+        <h2>Module 2: Git Fundamentals</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Initialize and clone repositories.</li>
+            <li>Manage the staging area with <code>add</code>.</li>
+            <li>Save snapshots with <code>commit</code>.</li>
+            <li>Inspect state with <code>status</code> and <code>log</code>.</li>
+        </ul>
+
+        <h3>Starting a Project</h3>
+        <p>There are two ways to start with a Git repository: starting a brand new one or copying an existing one from a server.</p>
+
+        <h4>1. <code>git init</code></h4>
+        <p>Use this when you have a local folder on your computer that you want to turn into a Git repository.</p>
+        <pre>mkdir my-first-project
+cd my-first-project
+git init</pre>
+        <p>This command creates the hidden <code>.git</code> folder and prepares the directory for tracking.</p>
+
+        <h4>2. <code>git clone</code></h4>
+        <p>Use this to download an existing project from GitHub to your computer.</p>
+        <pre>git clone https://github.com/username/repository-name.git</pre>
+
+        <h3>The Three-Stage Workflow</h3>
+        <p>Git does not save changes automatically. It uses a three-stage process to give you total control over what gets recorded in history.</p>
+
+        <div class="diagram-container">
+            <svg width="500" height="150" viewBox="0 0 500 150">
+                <!-- Working Directory -->
+                <rect x="10" y="40" width="130" height="70" rx="5" fill="#e1f5fe" stroke="#0366d6" stroke-width="2"/>
+                <text x="75" y="75" text-anchor="middle" font-weight="bold">Working Directory</text>
+                <text x="75" y="95" text-anchor="middle" font-size="10">(Untracked/Modified)</text>
+                
+                <!-- Staging Area -->
+                <rect x="180" y="40" width="130" height="70" rx="5" fill="#fff9c4" stroke="#fbc02d" stroke-width="2"/>
+                <text x="245" y="75" text-anchor="middle" font-weight="bold">Staging Area</text>
+                <text x="245" y="95" text-anchor="middle" font-size="10">(Prepared for Commit)</text>
+                
+                <!-- Local Repo -->
+                <rect x="330" y="40" width="130" height="70" rx="5" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+                <text x="395" y="75" text-anchor="middle" font-weight="bold">Local Repository</text>
+                <text x="395" y="95" text-anchor="middle" font-size="10">(Permanent History)</text>
+
+                <!-- Arrows -->
+                <line x1="140" y1="75" x2="180" y2="75" stroke="#24292e" stroke-width="2" marker-end="url(#arrowhead)"/>
+                <text x="160" y="65" text-anchor="middle" font-size="10" font-weight="bold">git add</text>
+                
+                <line x1="310" y1="75" x2="330" y2="75" stroke="#24292e" stroke-width="2" marker-end="url(#arrowhead)"/>
+                <text x="320" y="65" text-anchor="middle" font-size="10" font-weight="bold">git commit</text>
+
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" />
+                    </marker>
+                </defs>
+            </svg>
+            <span class="diagram-caption">Figure 2.1: The Git Workflow. Changes move from Working $\rightarrow$ Staging $\rightarrow$ Repository.</span>
+        </div>
+
+        <h4>Step 1: <code>git add</code></h4>
+        <p>When you modify a file, Git notices, but it doesn't track the change for the next "snapshot" until you add it to the <strong>Staging Area</strong>.</p>
+        <pre># Add a specific file
+git add index.html
+
+# Add all changed files in the current directory
+git add .</pre>
+
+        <h4>Step 2: <code>git commit</code></h4>
+        <p>A commit is a snapshot of your project at a specific point in time. Each commit must have a <strong>commit message</strong> explaining what changed.</p>
+        <pre>git commit -m "Add navigation bar to homepage"</pre>
+
+        <h4>Step 3: Inspection (<code>status</code> and <code>log</code>)</h4>
+        <p>To see which files are staged, modified, or untracked, use <code>git status</code>. To see the history of commits, use <code>git log</code>.</p>
+        <pre>git status
+git log --oneline</pre>
+
+        <div class="callout warning">
+            <span class="callout-title">Common Mistake: Forgetting to Add</span>
+            <p>Beginners often run <code>git commit</code> and wonder why their changes aren't saved. Remember: <strong>You cannot commit a file that hasn't been added to the staging area first.</strong> Always run <code>git status</code> before committing.</p>
+        </div>
+
+        <div class="exercise-box">
+            <span class="exercise-title">Exercise 2 — Practical Application</span>
+            <p>1. Create a folder called <code>git-practice</code> and initialize it.<br>
+               2. Create a file called <code>hello.txt</code> with the text "Hello World".<br>
+               3. Add and commit the file with the message "Initial commit".<br>
+               4. Modify the file to say "Hello Git", and commit it with the message "Update greeting".<br>
+               5. Run <code>git log --oneline</code> to verify both commits exist.</p>
+        </div>
+        <div class="footer">4</div>
+    </div>
+
+    <!-- Module 3 -->
+    <div class="page" id="mod3">
+        <h2>Module 3: Branching</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Understand the concept of a pointer-based branch.</li>
+            <li>Create and switch between branches.</li>
+            <li>Merge feature branches into the main line.</li>
+            <li>Resolve merge conflicts.</li>
+        </ul>
+
+        <h3>What is a Branch?</h3>
+        <p>In Git, a branch is essentially a <strong>lightweight pointer</strong> to a specific commit. By default, every repository starts with a branch called <code>main</code> (or <code>master</code> in older versions).</p>
+        <p>Branching allows you to diverge from the main line of development to work on a new feature or fix a bug without risking the stability of the production code.</p>
+
+        <h3>Branch Operations</h3>
+        
+        <h4>Creating and Switching</h4>
+        <pre># Create a new branch called 'feature-login'
+git branch feature-login
+
+# Switch to that branch
+git switch feature-login
+
+# Shortcut: Create AND switch in one command
+git checkout -b feature-login</pre>
+
+        <h4>Merging</h4>
+        <p>Once your feature is complete and tested on the <code>feature-login</code> branch, you want to bring those changes back into <code>main</code>.</p>
+        <pre># 1. Switch back to the receiving branch (main)
+git switch main
+
+# 2. Merge the feature branch into main
+git merge feature-login</pre>
+
+        <h3>Merge Conflicts</h3>
+        <p>A merge conflict occurs when Git cannot automatically determine which version of a line of code to keep. This happens if the same line in the same file was modified in both the <code>main</code> branch and the <code>feature</code> branch.</p>
+
+        <div class="callout warning">
+            <span class="callout-title">How to Resolve Conflicts</span>
+            <p>When a conflict occurs, Git marks the file with special markers:</p>
+            <pre><<<<<<< HEAD
+Our version of the line (on main)
+=======
+Their version of the line (on feature)
+>>>>>>> feature-login</pre>
+            <p>To resolve: Edit the file manually to remove the markers and keep the desired code, then <code>git add</code> and <code>git commit</code> the result.</p>
+        </div>
+
+        <div class="exercise-box">
+            <span class="exercise-title">Challenge: The Conflict Simulation</span>
+            <p>1. In your practice repo, create a file <code>test.txt</code> and commit it.<br>
+               2. Create a branch <code>branch-A</code>, change line 1 to "A wins", and commit.<br>
+               3. Switch to <code>main</code>, change line 1 to "Main wins", and commit.<br>
+               4. Attempt to <code>git merge branch-A</code>.<br>
+               5. Resolve the resulting conflict manually and commit the fix.</p>
+        </div>
+        <div class="footer">5</div>
+    </div>
+
+    <!-- Module 4 -->
+    <div class="page" id="mod4">
+        <h2>Module 4: Remote Repositories</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Connect local repositories to GitHub.</li>
+            <li>Sync data using <code>push</code>, <code>pull</code>, and <code>fetch</code>.</li>
+            <li>Manage remote aliases.</li>
+        </ul>
+
+        <h3>The Remote Concept</h3>
+        <p>Until now, everything has happened on your hard drive. A <strong>Remote</strong> is a version of your project hosted on the internet (like GitHub). This allows multiple people to contribute to the same project.</p>
+
+        <h3>Connecting Local to Remote</h3>
+        <p>If you started your project locally with <code>git init</code>, you need to tell Git where the server is located.</p>
+        <pre># Link local repo to a GitHub URL
+git remote add origin https://github.com/username/my-project.git</pre>
+        <p><code>origin</code> is simply a nickname for the URL. You could call it "cloud" or "server", but <code>origin</code> is the industry standard.</p>
+
+        <h3>Moving Data</h3>
+        
+        <h4>1. <code>git push</code></h4>
+        <p>Uploads your local commits to the remote server.</p>
+        <pre>git push origin main</pre>
+
+        <h4>2. <code>git fetch</code></h4>
+        <p>Downloads the latest changes from the server but <strong>does not merge them</strong> into your working files. It's like checking the mail without opening the letters.</p>
+        <pre>git fetch origin</pre>
+
+        <h4>3. <code>git pull</code></h4>
+        <p>A combination of <code>fetch</code> and <code>merge</code>. It downloads the changes and immediately applies them to your current branch.</p>
+        <pre>git pull origin main</pre>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Direction</th>
+                    <th>Effect</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>push</code></td>
+                    <td>Local $\rightarrow$ Remote</td>
+                    <td>Updates the server with your work.</td>
+                </tr>
+                <tr>
+                    <td><code>fetch</code></td>
+                    <td>Remote $\rightarrow$ Local</td>
+                    <td>Updates the remote-tracking branches.</td>
+                </tr>
+                <tr>
+                    <td><code>pull</code></td>
+                    <td>Remote $\rightarrow$ Local</td>
+                    <td>Updates your actual working files.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">6</div>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="page" id="mod5">
+        <h2>Module 5: Collaboration</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Master the Pull Request (PR) workflow.</li>
+            <li>Use GitHub Issues for project management.</li>
+            <li>Understand the Forking workflow for open source.</li>
+        </ul>
+
+        <h3>Pull Requests (PRs)</h3>
+        <p>In a professional setting, you almost <strong>never</strong> push directly to the <code>main</code> branch. Instead, you use a Pull Request. A PR is a formal request to the project maintainer to "pull" your changes from a feature branch into the main branch.</p>
+        
+        <p><strong>The Professional PR Workflow:</strong></p>
+        <ol>
+            <li>Create a feature branch: <code>git checkout -b feature-xyz</code>.</li>
+            <li>Commit your changes and <code>git push origin feature-xyz</code>.</li>
+            <li>Open a "Pull Request" on the GitHub website.</li>
+            <li>Teammates review the code, leave comments, and request changes.</li>
+            <li>Once approved, the maintainer merges the PR into <code>main</code>.</li>
+        </ol>
+
+        <h3>GitHub Issues</h3>
+        <p>Issues are the "to-do list" of a project. They are used to:
+            <ul>
+                <li>Report bugs.</li>
+                <li>Request new features.</li>
+                <li>Plan future milestones.</li>
+            </ul>
+        </p>
+        <div class="callout info">
+            <span class="callout-title">Pro Tip: Linking Issues</span>
+            <p>In your commit message or PR description, write <code>"Closes #42"</code>. GitHub will automatically close Issue #42 when the PR is merged.</p>
+        </div>
+
+        <h3>Forks vs. Clones</h3>
+        <p>A <strong>Clone</strong> is a copy of a repository onto your local machine. A <strong>Fork</strong> is a copy of someone else's repository onto <em>your GitHub account</em>.</p>
+        <p>Forks are essential for Open Source. Since you don't have permission to push to the Linux kernel or React source code, you fork the project to your account, make changes, and then send a Pull Request from your fork to the original project.</p>
+
+        <div class="exercise-box">
+            <span class="exercise-title">Exercise 5 — Collaborative Flow</span>
+            <p>1. Create a public repository on GitHub.<br>
+               2. Create an Issue describing a simple change (e.g., "Add a contact page").<br>
+               3. Locally, create a branch for that issue.<br>
+               4. Commit the change, push it, and open a Pull Request.<br>
+               5. Merge your own PR and verify the change is on <code>main</code>.</p>
+        </div>
+        <div class="footer">7</div>
+    </div>
+
+    <!-- Module 6 -->
+    <div class="page" id="mod6">
+        <h2>Module 6: Advanced Git</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Temporarily save work with <code>stash</code>.</li>
+            <li>Undo mistakes with <code>reset</code> and <code>revert</code>.</li>
+            <li>Clean up history with <code>rebase</code>.</li>
+            <li>Use <code>cherry-pick</code> and <code>tags</code>.</li>
+        </ul>
+
+        <h3>The "Undo" Toolkit</h3>
+        <p>Mistakes are inevitable. Git provides several ways to go back in time, depending on whether you have already pushed your changes to the server.</p>
+
+        <h4>1. <code>git revert</code> (The Safe Way)</h4>
+        <p>Creates a <strong>new commit</strong> that does the exact opposite of a previous commit. This is the best way to undo changes that have already been pushed to GitHub because it doesn't rewrite history.</p>
+        <pre>git revert [commit-hash]</pre>
+
+        <h4>2. <code>git reset</code> (The Dangerous Way)</h4>
+        <p>Moves the branch pointer backward, effectively "deleting" commits from the history.</p>
+        <pre># Soft reset: Keeps changes in the staging area
+git reset --soft HEAD~1
+
+# Hard reset: Completely wipes out all changes
+git reset --hard HEAD~1</pre>
+        <div class="callout warning">
+            <span class="callout-title">Warning: Never reset pushed commits!</span>
+            <p>Using <code>reset --hard</code> on commits that others have already pulled will cause chaos for your teammates. Use <code>revert</code> instead.</p>
+        </div>
+
+        <h3>Advanced Workflow Tools</h3>
+
+        <h4>Git Stash</h4>
+        <p>Imagine you are mid-feature and your boss asks for an urgent bug fix. You can't switch branches because your current work is messy and not ready to commit. <code>stash</code> takes your uncommitted changes and puts them in a temporary "storage locker".</p>
+        <pre>git stash save "Work in progress on login"
+# ... switch branch, fix bug, switch back ...
+git stash pop</pre>
+
+        <h4>Git Rebase</h4>
+        <p>Rebasing is the process of moving a sequence of commits to a new base commit. While <code>merge</code> creates a "merge commit" that joins two histories, <code>rebase</code> rewrites the history to make it look like a straight line.</p>
+
+        <h4>Cherry-picking</h4>
+        <p>Sometimes you only want <strong>one specific commit</strong> from another branch, not the whole branch. <code>cherry-pick</code> lets you grab just that one commit.</p>
+        <pre>git cherry-pick [commit-hash]</pre>
+
+        <div class="footer">8</div>
+    </div>
+
+    <!-- Module 7 -->
+    <div class="page" id="mod7">
+        <h2>Module 7: Professional Workflow</h2>
+        
+        <h3>Learning Objectives</h3>
+        <ul>
+            <li>Write professional commit messages.</li>
+            <li>Manage ignored files with <code>.gitignore</code>.</li>
+            <li>Structure repositories and READMEs.</li>
+            <li>Manage software releases and tags.</li>
+        </ul>
+
+        <h3>The Art of the Commit Message</h3>
+        <p>In a professional project, your commit history is the documentation of the project's evolution. Avoid messages like "fixed bug" or "updates".</p>
+        <p><strong>The Industry Standard Format:</strong></p>
+        <pre>feat(auth): add Google OAuth2 login support
+
+- Implement Passport.js strategy
+- Update user schema to include googleId
+- Add login button to the landing page
+- Closes #102</pre>
+        <p><em>Structure: Type(Scope): Short summary in imperative mood.</em></p>
+
+        <h3>Managing the Environment: <code>.gitignore</code></h3>
+        <p>Not everything belongs in Git. You should never commit:</p>
+        <ul>
+            <li><strong>Secrets:</strong> API keys, passwords, <code>.env</code> files.</li>
+            <li><strong>Dependencies:</strong> <code>node_modules/</code> or <code>venv/</code> (too large).</li>
+            <li><strong>Build artifacts:</strong> <code>/dist</code>, <code>.exe</code>, <code>.dmg</code>.</li>
+        </ul>
+        <p>Create a file named <code>.gitignore</code> in your root folder and list the patterns to ignore:</p>
+        <pre>.env
+node_modules/
+*.log
+.DS_Store</pre>
+
+        <h3>Documentation and Organization</h3>
+        <p>A professional repository is judged by its <strong>README.md</strong>. A good README should include:
+            <ul>
+                <li>Project Title and Description.</li>
+                <li>Installation instructions.</li>
+                <li>Usage examples.</li>
+                <li>Contribution guidelines.</li>
+            </ul>
+        </p>
+
+        <h3>Releases and Tags</h3>
+        <p>Tags are used to mark specific points in history as important, typically used for versioning (e.g., v1.0.0).</p>
+        <pre>git tag -a v1.0.0 -m "First stable release"
+git push origin v1.0.0</pre>
+
+        <div class="exercise-box">
+            <span class="exercise-title">Exercise 7 — Professional Setup</span>
+            <p>1. Create a <code>.gitignore</code> file and add <code>secrets.txt</code> to it.<br>
+               2. Create a <code>README.md</code> using Markdown with a title, a list of features, and installation steps.<br>
+               3. Commit these changes using the professional message format.<br>
+               4. Create a tag <code>v0.1.0</code> for your current state.</p>
+        </div>
+        <div class="footer">9</div>
+    </div>
+
+    <!-- Final Project -->
+    <div class="page" id="final">
+        <h2>Final Project: Collaborative GitHub Project</h2>
+        
+        <h3>Project Overview</h3>
+        <p>You will simulate a real-world team environment. The goal is to build a "Team Knowledge Base" (a simple set of Markdown files) using a strict professional workflow. This project requires you to utilize every skill learned in this course.</p>
+
+        <div class="callout info">
+            <span class="callout-title">Requirements</span>
+            <p>To complete this project, you must produce:
+                <ul>
+                    <li>A GitHub Repository with a professional README and .gitignore.</li>
+                    <li>At least 3 distinct feature branches merged into main.</li>
+                    <li>At least 2 GitHub Issues created and linked to commits.</li>
+                    <li>A record of at least one resolved merge conflict.</li>
+                    <li>A final release tagged as v1.0.0.</li>
+                </ul>
+            </p>
+        </div>
+
+        <h3>Step-by-Step Milestones</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Milestone</th>
+                    <th>Task</th>
+                    <th>Git/GitHub Skill Used</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. Setup</td>
+                    <td>Init repo, add README, .gitignore, and push to GitHub.</td>
+                    <td><code>init</code>, <code>remote add</code>, <code>push</code></td>
+                </tr>
+                <tr>
+                    <td>2. Planning</td>
+                    <td>Create 3 Issues for 3 different content pages.</td>
+                    <td>GitHub Issues</td>
+                </tr>
+                <tr>
+                    <td>3. Development</td>
+                    <td>Create separate branches for each issue. Develop content.</td>
+                    <td><code>branch</code>, <code>commit</code>, <code>switch</code></td>
+                </tr>
+                <tr>
+                    <td>4. Review</td>
+                    <td>Push branches and open 3 Pull Requests. Review and merge.</td>
+                    <td>Pull Requests, Code Review</td>
+                </tr>
+                <tr>
+                    <td>5. Conflict</td>
+                    <td>Purposefully edit the same line in two branches and merge.</td>
+                    <td>Merge Conflict Resolution</td>
+                </tr>
+                <tr>
+                    <td>6. Delivery</td>
+                    <td>Clean up history and create a v1.0.0 tag.</td>
+                    <td><code>tag</code>, <code>push</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Validation Criteria</h3>
+        <div class="checklist">
+            <li>The <code>main</code> branch is stable and contains all merged features.</li>
+            <li>Commit history follows the professional format.</li>
+            <li>No sensitive files (like .env) are present in the history.</li>
+            <li>The README provides clear instructions on how to use the Knowledge Base.</li>
+        </div>
+
+        <div class="callout success">
+            <span class="callout-title">Extension Idea</span>
+            <p>Try inviting a friend to the repository. Give them "Collaborator" access and have them review your Pull Requests and suggest changes before you merge them.</p>
+        </div>
+        <div class="footer">10</div>
+    </div>
+
+</body>
+</html>

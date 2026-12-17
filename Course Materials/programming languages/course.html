@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Fundamentals & Language Tracks</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-gray: #f8f9fa;
+            --border-color: #ddd;
+            --code-bg: #f4f4f4;
+            --success-color: #27ae60;
+            --warning-color: #e67e22;
+            --danger-color: #c0392b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        /* PDF/Print Setup */
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 2cm;
+            margin: 10mm auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            position: relative;
+            page-break-after: always;
+        }
+
+        @media print {
+            body { background: none; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 32pt; margin-bottom: 1rem; }
+        h2 { font-size: 24pt; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.3rem; margin-top: 2rem; }
+        h3 { font-size: 18pt; margin-top: 1.5rem; }
+        h4 { font-size: 14pt; margin-top: 1.2rem; }
+
+        p { margin-bottom: 1rem; text-align: justify; }
+
+        /* Cover Page */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-title { font-size: 42pt; font-weight: bold; margin-bottom: 1rem; }
+        .cover-subtitle { font-size: 20pt; color: var(--secondary-color); margin-bottom: 3rem; }
+        .cover-meta { font-size: 12pt; line-height: 2; margin-bottom: 4rem; }
+        .cover-footer { font-size: 12pt; margin-top: auto; }
+
+        /* Table of Contents */
+        .toc {
+            list-style: none;
+            padding: 0;
+        }
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+        .toc-item::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px dotted var(--border-color);
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+        .toc-page { font-weight: bold; }
+
+        /* Callout Boxes */
+        .box {
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--primary-color);
+            background-color: var(--light-gray);
+            border-radius: 0 5px 5px 0;
+            break-inside: avoid;
+        }
+        .box-info { border-color: var(--accent-color); }
+        .box-warning { border-color: var(--warning-color); background-color: #fffcf5; }
+        .box-danger { border-color: var(--danger-color); background-color: #fff5f5; }
+        .box-exercise { border-color: var(--success-color); background-color: #f5fff8; }
+
+        .box-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 10pt;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--secondary-color);
+        }
+
+        /* Code blocks */
+        pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 10pt;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 1rem 0;
+            break-inside: avoid;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 90%;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 0.8rem;
+            text-align: left;
+        }
+        th { background-color: var(--light-gray); }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist-item {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .checkbox {
+            width: 15px;
+            height: 15px;
+            border: 1px solid var(--text-color);
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        /* Headers & Footers for PDF */
+        .header-footer {
+            position: absolute;
+            width: calc(100% - 4cm);
+            left: 2cm;
+            font-size: 9pt;
+            color: #888;
+        }
+        .page-header { top: 1cm; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .page-footer { bottom: 1cm; border-top: 1px solid #eee; padding-top: 5px; display: flex; justify-content: space-between; }
+
+        /* SVG Container */
+        .svg-container {
+            text-align: center;
+            margin: 2rem 0;
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="page cover-page">
+        <div class="cover-title">Programming Foundations & Language Mastery</div>
+        <div class="cover-subtitle">From Computational Logic to Professional Software Engineering</div>
+        
+        <div class="cover-meta">
+            <strong>Level:</strong> Beginner to Intermediate<br>
+            <strong>Estimated Learning Time:</strong> 6 - 12 Months<br>
+            <strong>Prerequisites:</strong> Basic computer literacy<br>
+            <strong>Main Skills:</strong> Algorithmic Thinking, Systems Programming, OOP, Polyglot Development
+        </div>
+
+        <div class="cover-footer">
+            Technical Course Book &copy; 2026
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="page">
+        <div class="header-footer page-header">Course: Programming Foundations</div>
+        <h2>Table of Contents</h2>
+        <ul class="toc">
+            <li class="toc-item"><a href="#intro" class="toc-item">Introduction</a><span class="toc-page">3</span></li>
+            <li class="toc-item"><a href="#part-1" class="toc-item">Part 1 — Introduction to Programming</a><span class="toc-page">4</span></li>
+            <li class="toc-item"><a href="#part-b" class="toc-item">Part 2 — C Programming (The Foundation)</a><span class="toc-page">...</span></li>
+            <li class="toc-item"><a href="#part-c" class="toc-item">Part 3 — Modern C++ (The Powerhouse)</a><span class="toc-page">...</span></li>
+            <li class="toc-item"><a href="#part-d" class="toc-item">Part 4 — Python (The Versatile)</a><span class="toc-page">...</span></li>
+            <li class="toc-item"><a href="#part-e" class="toc-item">Part 5 — Java (The Enterprise)</a><span class="toc-page">...</span></li>
+            <li class="toc-item"><a href="#part-f" class="toc-item">Part 6 — C# (The Application)</a><span class="toc-page">...</span></li>
+            <li class="toc-item"><a href="#part-g" class="toc-item">Part 7 — Choosing the Right Tool</a><span class="toc-page">...</span></li>
+            <li class="toc-item"><a href="#final-project" class="toc-item">Final Project: The Polyglot Challenge</a><span class="toc-page">...</span></li>
+        </ul>
+        <div class="header-footer page-footer"><span>Programming Foundations</span><span class="toc-page">2</span></div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="page" id="intro">
+        <div class="header-footer page-header">Introduction</div>
+        <h2>Introduction</h2>
+        <p>Welcome to the <strong>Programming Foundations & Language Mastery</strong> course. This is not just a course on how to code; it is a course on how to <em>think</em> like a programmer.</p>
+        
+        <h3>The Polyglot Philosophy</h3>
+        <p>Many students make the mistake of becoming "a Python programmer" or "a Java programmer." In the professional world, this is a limitation. The most successful engineers are <strong>polyglots</strong>—they understand the fundamental concepts of computing and can pick up any language because they understand what is happening under the hood.</p>
+        
+        <p>This book is structured to build that exact capability. We begin with a language-agnostic introduction to programming logic, then dive into the "hard" languages (C and C++) to understand memory and performance, and finally explore high-level languages (Python, Java, C#) to understand productivity and architecture.</p>
+
+        <div class="box box-info">
+            <span class="box-title">The Roadmap to Mastery</span>
+            <p><strong>Part 1: Foundations</strong> &rarr; Learning to solve problems using logic (Algorithms, Types, OOP).</p>
+            <p><strong>Part 2 & 3: Low-Level</strong> &rarr; Mastering C and C++ to control the hardware.</p>
+            <p><strong>Part 4, 5, 6: High-Level</strong> &rarr; Learning Python, Java, and C# for rapid development.</p>
+            <p><strong>Final Project</strong> &rarr; Solving one problem in multiple languages to compare them.</p>
+        </div>
+        <div class="header-footer page-footer"><span>Introduction</span><span class="toc-page">3</span></div>
+    </div>
+
+    <!-- Part 1: Introduction to Programming -->
+    <div class="page" id="part-1">
+        <div class="header-footer page-header">Part 1 — Introduction to Programming</div>
+        <h2>Part 1 — Introduction to Programming</h2>
+        <p>Before we write a single line of code in C or Python, we must understand the universal concepts of programming. Whether you are building a mobile app, a website, or a rocket guidance system, the following logic remains the same.</p>
+
+        <h3>Module 1: Algorithms & Logic</h3>
+        <div class="box">
+            <span class="box-title">Learning Objectives</span>
+            <ul class="checklist">
+                <li class="checklist-item"><span class="checkbox"></span> Define an algorithm and its characteristics.</li>
+                <li class="checklist-item"><span class="checkbox"></span> Write pseudocode for a given problem.</li>
+                <li class="checklist-item"><span class="checkbox"></span> Use Sequence, Selection, and Iteration to structure logic.</li>
+            </ul>
+        </div>
+
+        <h4>What is Programming?</h4>
+        <p>Programming is the act of giving a computer a set of precise instructions to solve a problem. Computers are incredibly fast, but they are also incredibly literal. They do exactly what you tell them to do, not what you <em>intended</em> for them to do.</p>
+        
+        <p>This is why we start with <strong>Algorithms</strong>. An algorithm is the logical plan for the solution, independent of any specific language.</p>
+
+        <div class="box box-info">
+            <span class="box-title">The Three Pillars of Logic</span>
+            <p><strong>1. Sequence:</strong> The order of operations. Step A &rarr; Step B &rarr; Step C.</p>
+            <p><strong>2. Selection:</strong> Making decisions. "IF the user is logged in, SHOW the dashboard; ELSE, SHOW the login page."</p>
+            <p><strong>3. Iteration:</strong> Repeating tasks. "FOR every email in the inbox, MARK as read."</p>
+        </div>
+
+        <h4>Example: The "Find Max" Algorithm (Pseudocode)</h4>
+        <pre>
+ALGORITHM FindMax(list_of_numbers)
+    SET max_val TO first element of list
+    FOR EACH number IN list
+        IF number > max_val THEN
+            SET max_val TO number
+        END IF
+    END FOR
+    RETURN max_val
+END ALGORITHM</pre>
+        <div class="header-footer page-footer"><span>Intro to Programming</span><span class="toc-page">4</span></div>
+    </div>
+
+    <!-- Part 1: Module 2 - Variables and Types -->
+    <div class="page">
+        <div class="header-footer page-header">Part 1 — Introduction to Programming</div>
+        
+        <h3>Module 2: Variables, Types, and Memory</h3>
+        <div class="box">
+            <span class="box-title">Learning Objectives</span>
+            <ul class="checklist">
+                <li class="checklist-item"><span class="checkbox"></span> Understand what a variable is in terms of computer memory.</li>
+                <li class="checklist-item"><span class="checkbox"></span> Distinguish between different data types (Integers, Floats, Booleans, Strings).</li>
+                <li class="checklist-item"><span class="checkbox"></span> Understand the concept of "Static" vs "Dynamic" typing.</li>
+            </ul>
+        </div>
+
+        <h4>What is a Variable?</h4>
+        <p>Imagine your computer's RAM (Random Access Memory) as a giant warehouse of numbered lockers. A <strong>variable</strong> is simply a label we put on one of those lockers so we can find our data later. Instead of remembering "Locker #4092", we just call it <code>userAge</code>.</p>
+        
+        <div class="box box-info">
+            <span class="box-title">Data Types: The "Shape" of Data</span>
+            <p>Just as you wouldn't put a liquid in a cardboard box, computers need to know what <em>kind</em> of data is in a variable to know how to handle it.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Integer (int)</strong></td>
+                        <td>Whole numbers without decimals.</td>
+                        <td><code>42, -7, 0</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Floating Point (float/double)</strong></td>
+                        <td>Numbers with fractional parts.</td>
+                        <td><code>3.14, -0.001</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Boolean (bool)</strong></td>
+                        <td>True or False values.</td>
+                        <td><code>True, False</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Character/String (char/string)</strong></td>
+                        <td>Text and letters.</td>
+                        <td><code>'A', "Hello World"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4>Static vs. Dynamic Typing</h4>
+        <p>Different languages handle types differently. This is a crucial concept for the language tracks that follow:</p>
+        <ul>
+            <li><strong>Statically Typed:</strong> You must declare the type of variable before using it (e.g., C, C++, Java). This catches errors early.</li>
+            <li><strong>Dynamically Typed:</strong> The language figures out the type at runtime (e.g., Python). This allows for faster writing but can lead to hidden bugs.</li>
+        </ul>
+
+        <div class="box box-warning">
+            <span class="box-title">Common Mistake: Type Mismatch</span>
+            <p>Trying to perform math on a string (e.g., <code>"10" + 5</code>). Some languages will crash, others will treat it as text and result in <code>"105"</code>. Always be aware of your data types!</p>
+        </div>
+        <div class="header-footer page-footer"><span>Intro to Programming</span><span class="toc-page">5</span></div>
+    </div>
+
+    <!-- Part 1: Module 3 - Conditions and Loops -->
+    <div class="page">
+        <div class="header-footer page-header">Part 1 — Introduction to Programming</div>
+
+        <h3>Module 3: Conditions and Loops (Control Flow)</h3>
+        <div class="box">
+            <span class="box-title">Learning Objectives</span>
+            <ul class="checklist">
+                <li class="checklist-item"><span class="checkbox"></span> Create complex decisions using Boolean logic (AND, OR, NOT).</li>
+                <li class="checklist-item"><span class="checkbox"></span> Choose between 'For' loops and 'While' loops.</li>
+                <li class="checklist-item"><span class="checkbox"></span> Avoid infinite loops.</li>
+            </ul>
+        </div>
+
+        <h4>Selection: Making Decisions</h4>
+        <p>Decision making is handled through <strong>Conditionals</strong>. A condition is any expression that evaluates to either <code>True</code> or <code>False</code>.</p>
+        
+        <div class="box box-info">
+            <span class="box-title">Logical Operators</span>
+            <p>To make complex decisions, we combine conditions using:</p>
+            <ul>
+                <li><strong>AND:</strong> True only if BOTH conditions are true.</li>
+                <li><strong>OR:</strong> True if AT LEAST ONE condition is true.</li>
+                <li><strong>NOT:</strong> Flips the result (True becomes False).</li>
+            </ul>
+            <p><em>Example:</em> <code>IF (age > 18 AND has_license == True) THEN "Allow to drive"</code></p>
+        </div>
+
+        <h4>Iteration: The Power of Repetition</h4>
+        <p>Loops allow us to execute the same block of code multiple times. There are two primary types of loops:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Loop Type</th>
+                    <th>When to Use</th>
+                    <th>Analogy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>For Loop</strong></td>
+                    <td>When you know exactly how many times to repeat.</td>
+                    <td>"Do 10 pushups."</td>
+                </tr>
+                <tr>
+                    <td><strong>While Loop</strong></td>
+                    <td>When you repeat UNTIL a condition changes.</td>
+                    <td>"Run until you reach the finish line."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box box-danger">
+            <span class="box-title">The Infinite Loop Danger</span>
+            <p>An infinite loop occurs when the condition for a <code>While</code> loop never becomes False. This will freeze your program and may crash your computer. <strong>Always ensure your loop has a way to end.</strong></p>
+        </div>
+        <div class="header-footer page-footer"><span>Intro to Programming</span><span class="toc-page">6</span></div>
+    </div>
+
+    <!-- Part 1: Module 4 - Functions and Data Structures -->
+    <div class="page">
+        <div class="header-footer page-header">Part 1 — Introduction to Programming</div>
+
+        <h3>Module 4: Functions & Organizing Data</h3>
+        <div class="box">
+            <span class="box-title">Learning Objectives</span>
+            <ul class="checklist">
+                <li class="checklist-item"><span class="checkbox"></span> Understand the concept of "Don't Repeat Yourself" (DRY).</li>
+                <li class="checklist-item"><span class="checkbox"></span> Define functions with inputs (parameters) and outputs (return values).</li>
+                <li class="checklist-item"><span class="checkbox"></span> Differentiate between a single variable and a collection (Array/List).</li>
+            </ul>
+        </div>
+
+        <h4>Functions: Modularizing Logic</h4>
+        <p>Imagine you have a complex algorithm to calculate taxes. Instead of writing those 20 lines of code every time you need them, you wrap them in a <strong>Function</strong>. You give the function a name, and whenever you need that logic, you just "call" the function.</p>
+        
+        <div class="box box-info">
+            <span class="box-title">The Anatomy of a Function</span>
+            <p>1. <strong>Parameter/Input:</strong> What the function needs to know to do its job (e.g., the income amount).</p>
+            <p>2. <strong>Body:</strong> The actual logic/algorithm.</p>
+            <p>3. <strong>Return Value/Output:</strong> The final result sent back to the main program (e.g., the tax amount).</p>
+        </div>
+
+        <h4>Data Structures: Handling Collections</h4>
+        <p>Sometimes a single variable isn't enough. If you have 100 students, you don't want variables like <code>student1, student2... student100</code>. Instead, you use a <strong>Data Structure</strong>.</p>
+        
+        <p>The most basic structure is the <strong>Array (or List)</strong>. An array is a sequence of variables of the same type, stored together. You access them using an <strong>Index</strong> (starting at 0).</p>
+
+        <div class="box box-warning">
+            <span class="box-title">The Index-0 Rule</span>
+            <p>In almost every professional language, counting starts at <strong>0</strong>, not 1. The first element of an array is at index <code>[0]</code>. This is a common source of bugs for beginners!</p>
+        </div>
+        <div class="header-footer page-footer"><span>Intro to Programming</span><span class="toc-page">7</span></div>
+    </div>
+
+    <!-- Part 1: Module 5 - OOP and Memory Introduction -->
+    <div class="page">
+        <div class="header-footer page-header">Part 1 — Introduction to Programming</div>
+
+        <h3>Module 5: OOP & The Concept of Memory</h3>
+        <div class="box">
+            <span class="box-title">Learning Objectives</span>
+            <ul class="checklist">
+                <li class="checklist-item"><span class="checkbox"></span> Understand the "Object" mental model.</li>
+                <li class="checklist-item"><span class="checkbox"></span> Differentiate between a Class (Blueprint) and an Object (House).</li>
+                <li class="checklist-item"><span class="checkbox"></span> Get a high-level view of the Stack vs the Heap.</li>
+            </ul>
+        </div>
+
+        <h4>Object-Oriented Programming (OOP)</h4>
+        <p>Until now, we've thought of programming as a list of instructions (Procedural Programming). <strong>OOP</strong> changes this. It suggests that we should organize our code into "Objects" that mirror the real world.</p>
+        
+        <div class="box box-info">
+            <span class="box-title">Class vs. Object</span>
+            <p>A <strong>Class</strong> is a blueprint. For example, a class <code>Car</code> defines that all cars have a color, a brand, and a speed. It also defines that all cars can "Accelerate" or "Brake".</p>
+            <p>An <strong>Object</strong> is an actual instance of that blueprint. <em>MyRedTesla</em> is an object of the class <code>Car</code>. It has the specific color "Red" and brand "Tesla".</p>
+        </div>
+
+        <h4>Introduction to Memory: Stack vs. Heap</h4>
+        <p>To prepare you for C and C++, you need to understand that not all memory is the same. The computer uses two main areas:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Area</th>
+                    <th>Analogy</th>
+                    <th>Characteristic</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>The Stack</strong></td>
+                    <td>A stack of dinner plates.</td>
+                    <td>Fast, automatic, but small. Used for local variables.</td>
+                </tr>
+                <tr>
+                    <td><strong>The Heap</strong></td>
+                    <td>A giant open field.</td>
+                    <td>Large, flexible, but slower. You must manually ask for space here.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box box-exercise">
+            <span class="box-title">Part 1 Final Challenge: Design a Library System</span>
+            <p>Using only pseudocode and the concepts from Part 1, design a system for a library. Your design should include:</p>
+            <ol>
+                <li>A <strong>Class</strong> for <code>Book</code> (what properties does it have?).</li>
+                <li>A <strong>Function</strong> to check if a book is available.</li>
+                <li>A <strong>Loop</strong> to search through a list of books for a specific title.</li>
+                <li>A <strong>Condition</strong> to handle what happens if the book is already checked out.</li>
+            </ol>
+        </div>
+        <div class="header-footer page-footer"><span>Intro to Programming</span><span class="toc-page">8</span></div>
+    </div>
+
+</body>
+</html>

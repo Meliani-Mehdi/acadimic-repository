@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Linux: The Complete Guide</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --light-gray: #f8f9fa;
+            --border-color: #dee2e6;
+            --code-bg: #f4f4f4;
+            --success-color: #27ae60;
+            --warning-color: #e67e22;
+            --error-color: #c0392b;
+        }
+
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .book-container {
+            width: 170mm; /* A4 width minus margins */
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 36pt; margin-bottom: 10pt; }
+        h2 { font-size: 24pt; border-bottom: 2px solid var(--primary-color); padding-bottom: 5pt; margin-top: 30pt; page-break-before: always; }
+        h3 { font-size: 18pt; margin-top: 20pt; }
+        h4 { font-size: 14pt; margin-top: 15pt; }
+
+        p { margin-bottom: 12pt; text-align: justify; }
+
+        /* Cover Page */
+        .cover-page {
+            height: 257mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            page-break-after: always;
+        }
+
+        .cover-subtitle { font-size: 18pt; color: var(--secondary-color); margin-bottom: 40pt; }
+        .cover-description { font-size: 14pt; max-width: 80%; margin: 0 auto 40pt auto; }
+        .cover-meta { font-size: 12pt; text-align: left; display: inline-block; margin: 0 auto; }
+        .cover-meta div { margin-bottom: 5pt; }
+
+        /* Table of Contents */
+        .toc {
+            page-break-after: always;
+        }
+        .toc ul { list-style: none; padding: 0; }
+        .toc li { margin-bottom: 8pt; display: flex; justify-content: space-between; border-bottom: 1px dotted var(--border-color); }
+        .toc a { text-decoration: none; color: var(--text-color); }
+
+        /* Callout Boxes */
+        .box {
+            padding: 15pt;
+            margin: 20pt 0;
+            border-left: 5px solid;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+        .info-box { background: #e1f5fe; border-color: var(--accent-color); }
+        .warning-box { background: #fff3e0; border-color: var(--warning-color); }
+        .error-box { background: #ffebee; border-color: var(--error-color); }
+        .success-box { background: #e8f5e9; border-color: var(--success-color); }
+        .box-title { font-weight: bold; margin-bottom: 5pt; display: block; text-transform: uppercase; font-size: 10pt; }
+
+        /* Code Blocks */
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 12pt;
+            overflow-x: auto;
+            font-family: 'Cascadia Code', 'Courier New', Courier, monospace;
+            font-size: 10pt;
+            margin: 15pt 0;
+            white-space: pre-wrap;
+            page-break-inside: avoid;
+        }
+        code {
+            font-family: 'Cascadia Code', 'Courier New', Courier, monospace;
+            background: var(--code-bg);
+            padding: 2pt 4pt;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20pt 0;
+            page-break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10pt;
+            text-align: left;
+        }
+        th { background-color: var(--light-gray); font-weight: bold; }
+
+        /* Exercises */
+        .exercise-section {
+            border: 2px solid var(--primary-color);
+            padding: 15pt;
+            margin: 20pt 0;
+            border-radius: 8px;
+            page-break-inside: avoid;
+        }
+        .exercise-item { margin-bottom: 15pt; }
+        .exercise-level { 
+            font-size: 9pt; 
+            text-transform: uppercase; 
+            font-weight: bold; 
+            padding: 2pt 6pt; 
+            border-radius: 3px; 
+            margin-right: 10pt;
+        }
+        .level-basic { background: #dcfce7; color: #166534; }
+        .level-intermediate { background: #fef9c3; color: #854d0e; }
+        .level-challenge { background: #fee2e2; color: #991b1b; }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 20pt 0;
+        }
+        .checklist li { margin-bottom: 8pt; }
+        .checklist input { margin-right: 10pt; }
+
+        /* Print helpers */
+        .page-break { page-break-before: always; }
+        .no-break { page-break-inside: avoid; }
+
+        /* SVG Layout */
+        .diagram {
+            display: block;
+            margin: 20pt auto;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+
+        <!-- Cover Page -->
+        <div class="cover-page">
+            <h1>Linux: The Complete Guide</h1>
+            <div class="cover-subtitle">Mastering the Core of Modern Computing</div>
+            <div class="cover-description">
+                A comprehensive journey from the first terminal command to full system administration. 
+                This guide is designed to take you from zero to a professional level of Linux proficiency, 
+                focusing on the practical skills required for development, server management, and automation.
+            </div>
+            <div class="cover-meta">
+                <div><strong>Level:</strong> Beginner to Intermediate</div>
+                <div><strong>Estimated Learning Time:</strong> 60 - 80 Hours</div>
+                <div><strong>Prerequisites:</strong> Basic computer literacy</div>
+                <div><strong>Main Skills:</strong> Terminal Mastery, System Admin, Shell Scripting, Networking</div>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#intro">Introduction</a> <span>3</span></li>
+                <li><a href="#mod1">Module 1: Linux Fundamentals</a> <span>4</span></li>
+                <li><a href="#mod2">Module 2: The Terminal</a> <span>12</span></li>
+                <li><a href="#mod3">Module 3: Files & Permissions</a> <span>22</span></li>
+                <li><a href="#mod4">Module 4: Processes</a> <span>32</span></li>
+                <li><a href="#mod5">Module 5: Package Management</a> <span>40</span></li>
+                <li><a href="#mod6">Module 6: The Shell</a> <span>48</span></li>
+                <li><a href="#mod7">Module 7: Networking</a> <span>58</span></li>
+                <li><a href="#mod8">Module 8: System Administration</a> <span>68</span></li>
+                <li><a href="#mod9">Module 9: Development Environment</a> <span>78</span></li>
+                <li><a href="#project">Final Project: The Server Build</a> <span>88</span></li>
+            </ul>
+        </div>
+
+        <!-- Introduction -->
+        <div id="intro" class="page-break">
+            <h2>Introduction</h2>
+            <p>Welcome to the world of Linux. If you have ever wondered how the internet works, how supercomputers calculate weather patterns, or how your Android phone operates, you are looking at the answer. Linux is the backbone of modern technology.</p>
+            
+            <h3>What you will learn</h3>
+            <p>This course is designed to move you beyond the graphical user interface (GUI). You will learn to communicate directly with the operating system via the command line, manage complex file systems, automate repetitive tasks through scripting, and configure professional-grade servers.</p>
+            
+            <h3>Why Linux matters</h3>
+            <p>Linux is open-source, meaning its code is available for anyone to inspect and modify. This transparency has made it the gold standard for security, stability, and flexibility. In the professional world, knowing Linux is not just "a plus"—it is a requirement for DevOps engineers, Data Scientists, Cybersecurity experts, and Software Developers.</p>
+            
+            <div class="box info-box">
+                <span class="box-title">How to use this book</span>
+                <p>Each module is structured to lead you from theory to practice. Follow this sequence:</p>
+                <ol>
+                    <li><strong>Learning Objectives:</strong> Know what you are aiming for.</li>
+                    <li><strong>Explanations:</strong> Read the concepts carefully.</li>
+                    <li><strong>Examples:</strong> Try the commands on your own machine.</li>
+                    <li><strong>Exercises:</strong> Test your knowledge before moving to the next module.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Module 1 -->
+        <div id="mod1" class="page-break">
+            <h2>Module 1 — Linux Fundamentals</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand the Linux ecosystem and the role of the Kernel.</li>
+                <li>Distinguish between various Linux Distributions (Distros).</li>
+                <li>Identify the differences between Desktop and Server environments.</li>
+                <li>Navigate the basic Linux Filesystem hierarchy.</li>
+            </ul>
+
+            <h3>The Linux Ecosystem</h3>
+            <p>Linux is not a single operating system, but a <strong>Kernel</strong>. The kernel is the core part of the OS that manages the hardware (CPU, RAM, Disk) and allows software to interact with it.</p>
+            <p>When people say "Linux," they usually mean a <strong>Distribution</strong>. A distribution is the Linux kernel bundled with a set of tools, a package manager, and a desktop environment.</p>
+
+            <div class="box info-box">
+                <span class="box-title">Key Concept: Open Source</span>
+                <p>Linux is licensed under the GPL (General Public License), which ensures that the software remains free to use, modify, and distribute.</p>
+            </div>
+
+            <h3>Distributions (Distros)</h3>
+            <p>Because Linux is open, different organizations have created their own "flavors" based on their goals:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Family</th>
+                        <th>Popular Distros</th>
+                        <th>Best For...</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Debian-based</strong></td>
+                        <td>Ubuntu, Linux Mint, Kali</td>
+                        <td>Beginners, Web Servers, Pentesting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Red Hat-based</strong></td>
+                        <td>Fedora, RHEL, AlmaLinux</td>
+                        <td>Enterprise environments, Corporate servers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arch-based</strong></td>
+                        <td>Arch Linux, Manjaro</td>
+                        <td>Advanced users, Customization (Rolling release)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Desktop vs Server</h3>
+            <p>The primary difference between a Desktop and a Server is the <strong>User Interface</strong>.</p>
+            <ul>
+                <li><strong>Desktop:</strong> Comes with a GUI (Graphical User Interface) like GNOME or KDE. It is designed for human interaction via mouse and keyboard.</li>
+                <li><strong>Server:</strong> Often "headless" (no GUI). It is managed via the terminal. This saves system resources (RAM/CPU) and increases security by reducing the "attack surface."</li>
+            </ul>
+
+            <h3>The Linux Filesystem</h3>
+            <p>Unlike Windows, which uses drive letters (C:\, D:\), Linux uses a <strong>Single Hierarchical Tree</strong>. Everything starts from the root directory, represented by a forward slash <code>/</code>.</p>
+
+            <svg class="diagram" width="600" height="300" viewBox="0 0 600 300">
+                <rect x="250" y="20" width="100" height="50" fill="#2c3e50" />
+                <text x="300" y="50" text-anchor="middle" fill="white" font-weight="bold"> / (root) </text>
+                
+                <line x1="300" y1="70" x2="100" y2="120" stroke="black" />
+                <line x1="300" y1="70" x2="300" y2="120" stroke="black" />
+                <line x1="300" y1="70" x2="500" y2="120" stroke="black" />
+
+                <rect x="50" y="120" width="100" height="40" fill="#3498db" />
+                <text x="100" y="145" text-anchor="middle" fill="white">/bin</text>
+
+                <rect x="250" y="120" width="100" height="40" fill="#3498db" />
+                <text x="300" y="145" text-anchor="middle" fill="white">/home</text>
+
+                <rect x="450" y="120" width="100" height="40" fill="#3498db" />
+                <text x="500" y="145" text-anchor="middle" fill="white">/etc</text>
+
+                <text x="100" y="180" text-anchor="middle" font-size="12">Essential binaries</text>
+                <text x="300" y="180" text-anchor="middle" font-size="12">User folders</text>
+                <text x="500" y="180" text-anchor="middle" font-size="12">Config files</text>
+            </svg>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Directory</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>/bin</code> & <code>/usr/bin</code></td>
+                        <td>Standard executable programs (e.g., <code>ls</code>, <code>cp</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><code>/etc</code></td>
+                        <td>System-wide configuration files</td>
+                    </tr>
+                    <tr>
+                        <td><code>/home</code></td>
+                        <td>Personal folders for users</td>
+                    </tr>
+                    <tr>
+                        <td><code>/root</code></td>
+                        <td>The home directory of the superuser (Administrator)</td>
+                    </tr>
+                    <tr>
+                        <td><code>/var</code></td>
+                        <td>Variable data, like system logs and databases</td>
+                    </tr>
+                    <tr>
+                        <td><code>/tmp</code></td>
+                        <td>Temporary files (cleared on reboot)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="box warning-box">
+                <span class="box-title">Common Mistake: The Root Confusion</span>
+                <p>Beginners often confuse the <strong>Root Directory (<code>/</code>)</strong> with the <strong>Root User</strong>. The root directory is a location; the root user is the account with total power over the system.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>What is the difference between the Linux Kernel and a Linux Distribution?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>If you need to change the system-wide network settings, which directory would you likely look in for the configuration file?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Research the difference between "Debian" and "Ubuntu". How is Ubuntu related to Debian?</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You've learned that Linux is a kernel-based ecosystem of distributions. You've seen the difference between server and desktop usage and understood that the filesystem is a single tree starting at <code>/</code>.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I understand what the Linux Kernel does.</div>
+                <div><input type="checkbox"> I can name three popular Linux distributions.</div>
+                <div><input type="checkbox"> I can explain why servers usually don't have a GUI.</div>
+                <div><input type="checkbox"> I know the purpose of <code>/etc</code>, <code>/home</code>, and <code>/bin</code>.</div>
+            </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div id="mod2" class="page-break">
+            <h2>Module 2 — Terminal</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Navigate the filesystem using the CLI.</li>
+                <li>Manipulate files and directories (create, copy, move, delete).</li>
+                <li>Inspect file contents and directory structures.</li>
+            </ul>
+
+            <h3>Introduction to the CLI</h3>
+            <p>The <strong>Command Line Interface (CLI)</strong>, or Terminal, allows you to interact with the computer by typing text commands. While a GUI is intuitive, the CLI is faster, scriptable, and essential for remote server management.</p>
+
+            <h3>Navigation Commands</h3>
+            <p>Before you can change files, you must know where you are.</p>
+            
+            <h4>1. <code>pwd</code> (Print Working Directory)</h4>
+            <p>Tells you exactly which folder you are currently in.</p>
+            <pre>user@linux:~$ pwd
+/home/user</pre>
+
+            <h4>2. <code>ls</code> (List)</h4>
+            <p>Shows you the contents of the current directory.</p>
+            <pre>user@linux:~$ ls
+Documents  Downloads  Music  Pictures  Videos</pre>
+            <p><strong>Pro Tip:</strong> Use <code>ls -l</code> for a detailed list (permissions, size, date) and <code>ls -a</code> to see hidden files (files starting with a dot <code>.</code>).</p>
+
+            <h4>3. <code>cd</code> (Change Directory)</h4>
+            <p>Moves you from one folder to another.</p>
+            <pre>user@linux:~$ cd Documents
+user@linux:~/Documents$ pwd
+/home/user/Documents</pre>
+            <p><strong>Shortcuts:</strong><br>
+            <code>cd ..</code> &rarr; Move up one level.<br>
+            <code>cd ~</code> &rarr; Return to your home directory.<br>
+            <code>cd -</code> &rarr; Go back to the previous directory.</p>
+
+            <h3>File Manipulation</h3>
+            
+            <h4>4. <code>mkdir</code> (Make Directory)</h4>
+            <p>Creates a new folder.</p>
+            <pre>user@linux:~$ mkdir my_project</pre>
+
+            <h4>5. <code>cat</code> (Concatenate)</h4>
+            <p>Prints the contents of a file to the screen.</p>
+            <pre>user@linux:~$ cat notes.txt
+Remember to backup the database!</pre>
+
+            <h4>6. <code>cp</code> (Copy)</h4>
+            <p>Copies a file or directory. Syntax: <code>cp [source] [destination]</code>.</p>
+            <pre>user@linux:~$ cp notes.txt notes_backup.txt</pre>
+            <p>To copy a folder, use the recursive flag: <code>cp -r folder1 folder2</code>.</p>
+
+            <h4>7. <code>mv</code> (Move / Rename)</h4>
+            <p>Used to move files or rename them. Syntax: <code>mv [source] [destination]</code>.</p>
+            <pre>user@linux:~$ mv notes_backup.txt old_notes.txt</pre>
+
+            <h4>8. <code>rm</code> (Remove)</h4>
+            <p>Deletes files. <strong>Warning: There is no "Recycle Bin" in the terminal. Once you rm, it's gone.</strong></p>
+            <pre>user@linux:~$ rm old_notes.txt</pre>
+            <p>To delete a folder and its contents: <code>rm -rf folder_name</code>.</p>
+
+            <div class="box warning-box">
+                <span class="box-title">Dangerous Command: rm -rf /</span>
+                <p>Never run <code>rm -rf /</code>. This command tells Linux to "recursively and forcefully remove everything starting from the root directory." It will delete your entire operating system.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Create a folder named <code>LinuxCourse</code>, enter it, and create an empty file named <code>hello.txt</code> (Hint: you can use <code>touch hello.txt</code> to create empty files).</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Create a directory structure: <code>Project/src</code> and <code>Project/bin</code>. Move a file from <code>src</code> to <code>bin</code> using a relative path.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Use <code>ls -la</code> to find a hidden file in your home directory. What is the purpose of the <code>.bashrc</code> file? (Research this).</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You now have the basic tools to move around the Linux system and manage files. <code>pwd</code>, <code>ls</code>, and <code>cd</code> are your navigation tools; <code>mkdir</code>, <code>cp</code>, <code>mv</code>, and <code>rm</code> are your editing tools.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I can find my current location using <code>pwd</code>.</div>
+                <div><input type="checkbox"> I know how to list hidden files.</div>
+                <div><input type="checkbox"> I can move between directories using <code>cd</code>.</div>
+                <div><input type="checkbox"> I understand that <code>rm</code> is permanent.</div>
+            </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div id="mod3" class="page-break">
+            <h2>Module 3 — Files & Permissions</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand the Linux User/Group model.</li>
+                <li>Interpret file permission strings (e.g., <code>-rwxr-xr--</code>).</li>
+                <li>Modify permissions using <code>chmod</code>.</li>
+                <li>Change file ownership using <code>chown</code>.</li>
+            </ul>
+
+            <h3>Users and Groups</h3>
+            <p>Linux is a multi-user system. To prevent users from deleting each other's files, every file and folder is assigned an owner and a group.</p>
+            <ul>
+                <li><strong>User (u):</strong> The individual who owns the file.</li>
+                <li><strong>Group (g):</strong> A collection of users who share access.</li>
+                <li><strong>Others (o):</strong> Anyone else on the system.</li>
+            </ul>
+
+            <h3>Understanding Permissions</h3>
+            <p>There are three basic types of permissions:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Permission</th>
+                        <th>Symbol</th>
+                        <th>Files</th>
+                        <th>Directories</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Read</strong></td>
+                        <td><code>r</code></td>
+                        <td>Can view file content</td>
+                        <td>Can list files in folder</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Write</strong></td>
+                        <td><code>w</code></td>
+                        <td>Can modify file content</td>
+                        <td>Can create/delete files in folder</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Execute</strong></td>
+                        <td><code>x</code></td>
+                        <td>Can run file as a program</td>
+                        <td>Can enter the folder (cd)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Reading a Permission String</h4>
+            <p>When you run <code>ls -l</code>, you see a string like this: <code>-rwxr-xr--</code></p>
+            <p>Break it down into four parts:</p>
+            <ol>
+                <li><strong>Type:</strong> The first character. <code>-</code> is a file, <code>d</code> is a directory.</li>
+                <li><strong>Owner:</strong> The next three <code>rwx</code> (Read, Write, Execute).</li>
+                <li><strong>Group:</strong> The next three <code>r-x</code> (Read, no Write, Execute).</li>
+                <li><strong>Others:</strong> The final three <code>r--</code> (Read only).</li>
+            </ol>
+
+            <h3>Changing Permissions: <code>chmod</code></h3>
+            <p>You can change permissions using <strong>Symbolic</strong> or <strong>Numeric</strong> modes.</p>
+            
+            <h4>Symbolic Mode</h4>
+            <p>Easy to remember: <code>chmod [who][operator][permission] file</code></p>
+            <pre>chmod u+x script.sh   # Add execute permission for the user
+chmod g-w document.txt    # Remove write permission for the group
+chmod o+r public.txt      # Add read permission for others</pre>
+
+            <h4>Numeric (Octal) Mode</h4>
+            <p>Faster for experts. Each permission is assigned a value:</p>
+            <ul>
+                <li>Read (r) = 4</li>
+                <li>Write (w) = 2</li>
+                <li>Execute (x) = 1</li>
+            </ul>
+            <p>Sum the numbers for each category. For example, <strong>755</strong> means:</p>
+            <ul>
+                <li>User: 4+2+1 = 7 (rwx)</li>
+                <li>Group: 4+0+1 = 5 (r-x)</li>
+                <li>Others: 4+0+1 = 5 (r-x)</li>
+            </ul>
+            <pre>chmod 755 myscript.sh</pre>
+
+            <h3>Changing Ownership: <code>chown</code></h3>
+            <p>Only the root user or the owner can change the owner of a file.</p>
+            <pre>sudo chown bob report.txt             # Change owner to Bob
+sudo chown bob:developers report.txt        # Change owner to Bob and group to developers</pre>
+
+            <div class="box info-box">
+                <span class="box-title">What is sudo?</span>
+                <p><code>sudo</code> (SuperUser DO) allows a permitted user to execute a command as the root user. It is like "Run as Administrator" in Windows.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Create a file. Use <code>ls -l</code> to see its permissions. What are the default permissions for a new file on your system?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Create a script file. Make it "read-only" for everyone except the owner, who should have full control. Which numeric <code>chmod</code> value would you use?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Create a directory. Remove the <code>x</code> (execute) permission from it. Try to <code>cd</code> into it. What happens? Why?</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>Permissions are the bedrock of Linux security. You've learned how to read permission strings and use <code>chmod</code> and <code>chown</code> to control who can read, write, or execute files on the system.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I can identify User, Group, and Others.</div>
+                <div><input type="checkbox"> I can decode a permission string like <code>-rwxr-xr--</code>.</div>
+                <div><input type="checkbox"> I can use numeric <code>chmod</code> (e.g., 755).</div>
+                <div><input type="checkbox"> I understand the role of <code>sudo</code>.</div>
+            </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div id="mod4" class="page-break">
+            <h2>Module 4 — Processes</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand what a process is in Linux.</li>
+                <li>Monitor system activity using <code>ps</code> and <code>top</code>.</li>
+                <li>Manage unresponsive programs using <code>kill</code>.</li>
+                <li>Handle background and foreground jobs.</li>
+            </ul>
+
+            <h3>What is a Process?</h3>
+            <p>Every time you run a command or start an application, Linux creates a <strong>Process</strong>. A process is simply a running instance of a program. Every process is assigned a unique <strong>PID (Process ID)</strong>.</p>
+
+            <h3>Monitoring Processes</h3>
+            
+            <h4>1. <code>ps</code> (Process Status)</h4>
+            <p>Provides a snapshot of current processes.</p>
+            <pre>ps                     # Shows processes for the current terminal session
+ps aux                    # Shows every process running on the system for all users</pre>
+            <p>Columns to watch: <strong>PID</strong> (the ID), <strong>%CPU</strong>, <strong>%MEM</strong>, and <strong>COMMAND</strong>.</p>
+
+            <h4>2. <code>top</code> (Table of Processes)</h4>
+            <p>A real-time, dynamic view of the system. It's like the "Task Manager" of the terminal.</p>
+            <pre>top</pre>
+            <p>While <code>top</code> is running, you can press <code>q</code> to quit or <code>M</code> to sort by memory usage.</p>
+
+            <h3>Managing Processes</h3>
+            
+            <h4>3. <code>kill</code></h4>
+            <p>When a program freezes, you can force it to stop using its PID.</p>
+            <pre>kill 1234            # Sends a SIGTERM (polite request to stop)
+kill -9 1234          # Sends a SIGKILL (forceful termination)</pre>
+
+            <h3>Jobs and Backgrounding</h3>
+            <p>Sometimes you want to run a command but keep using your terminal.</p>
+            <ul>
+                <li><strong>Backgrounding:</strong> Add an ampersand <code>&</code> to the end of a command.
+                    <pre>sleep 100 &</pre>
+                </li>
+                <li><strong>Pausing:</strong> Press <code>Ctrl + Z</code> to pause a running foreground process.</li>
+                <li><strong><code>jobs</code>:</strong> Lists your current background/paused jobs.</li>
+                <li><strong><code>fg</code> (Foreground):</strong> Brings a background job back to the front.</li>
+                <li><strong><code>bg</code> (Background):</strong> Resumes a paused job in the background.</li>
+            </ul>
+
+            <div class="box warning-box">
+                <span class="box-title">The SIGKILL Warning</span>
+                <p>Avoid using <code>kill -9</code> unless absolutely necessary. A standard <code>kill</code> allows the program to save its data and close files properly. <code>-9</code> kills it instantly, which can lead to corrupted files.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Run <code>top</code>. Identify which process is consuming the most CPU on your system right now.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Start a long-running process (e.g., <code>sleep 1000</code>). Move it to the background, then bring it back to the foreground.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Find the PID of a specific application (like a browser or a text editor) using <code>ps aux | grep [app_name]</code> and then use <code>kill</code> to stop it.</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You've learned that every running program is a process with a PID. You can monitor them with <code>ps</code> and <code>top</code>, and manage them using <code>kill</code> and job control commands.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I know what a PID is.</div>
+                <div><input type="checkbox"> I can find a process using <code>ps aux</code>.</div>
+                <div><input type="checkbox"> I can terminate a process using <code>kill</code>.</div>
+                <div><input type="checkbox"> I can move a process to the background with <code>&</code>.</div>
+            </div>
+        </div>
+
+        <!-- Module 5 -->
+        <div id="mod5" class="page-break">
+            <h2>Module 5 — Package Management</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand the concept of Packages and Repositories.</li>
+                <li>Install and update software using a package manager.</li>
+                <li>Clean up unnecessary system dependencies.</li>
+            </ul>
+
+            <h3>What is a Package?</h3>
+            <p>In the early days of Linux, to install software, you had to download the source code and compile it manually (a process called "building from source"). This was slow and error-prone.</p>
+            <p>Modern Linux uses <strong>Packages</strong>. A package is a pre-compiled archive that contains the application, its configuration, and a list of <strong>dependencies</strong> (other packages it needs to run).</p>
+
+            <h3>Repositories</h3>
+            <p>Packages are stored in <strong>Repositories</strong> (repos)—online servers that act like "App Stores" for Linux. When you install a package, your system downloads it from the repository over the internet.</p>
+
+            <h3>Common Package Managers</h3>
+            <p>The package manager you use depends on your distribution:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Family</th>
+                        <th>Manager</th>
+                        <th>Command Example (Install)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Debian/Ubuntu</td>
+                        <td><code>apt</code></td>
+                        <td><code>sudo apt install git</code></td>
+                    </tr>
+                    <tr>
+                        <td>Red Hat/Fedora</td>
+                        <td><code>dnf</code> / <code>yum</code></td>
+                        <td><code>sudo dnf install git</code></td>
+                    </tr>
+                    <tr>
+                        <td>Arch Linux</td>
+                        <td><code>pacman</code></td>
+                        <td><code>sudo pacman -S git</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Practical Guide: Using <code>apt</code> (Ubuntu/Debian)</h3>
+            <p>Most beginners start with Ubuntu, so we will focus on <code>apt</code>.</p>
+            
+            <h4>1. Updating the Index</h4>
+            <p>Before installing anything, you must tell your system to check the repositories for the latest versions.</p>
+            <pre>sudo apt update</pre>
+
+            <h4>2. Upgrading Software</h4>
+            <p>To update all installed packages to their newest versions:</p>
+            <pre>sudo apt upgrade</pre>
+
+            <h4>3. Installing a Package</h4>
+            <pre>sudo apt install vim</pre>
+
+            <h4>4. Removing a Package</h4>
+            <pre>sudo apt remove vim</pre>
+
+            <div class="box info-box">
+                <span class="box-title">Dependency Hell</span>
+                <p>In the past, users suffered from "Dependency Hell," where installing App A required App B, which required App C, but App C was incompatible with App A. Modern package managers solve this automatically by resolving the dependency tree for you.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Update your package list and install the <code>htop</code> tool (a better version of <code>top</code>).</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Find a package that provides a simple calculator (e.g., <code>bc</code>), install it, use it, and then remove it completely from your system.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>What is the difference between <code>apt remove</code> and <code>apt purge</code>? Try both on a test package and observe the difference in configuration files.</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You've learned that packages simplify software installation by bundling binaries and dependencies. You can now use <code>apt</code> (or your distro's manager) to keep your system up-to-date and install the tools you need.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I understand what a repository is.</div>
+                <div><input type="checkbox"> I can update my system's package index.</div>
+                <div><input type="checkbox"> I can install and remove software via CLI.</div>
+                <div><input type="checkbox"> I understand what a dependency is.</div>
+            </div>
+        </div>
+
+        <!-- Module 6 -->
+        <div id="mod6" class="page-break">
+            <h2>Module 6 — The Shell</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand the difference between the Terminal and the Shell.</li>
+                <li>Use environment variables to store data.</li>
+                <li>Redirect output and pipe commands together.</li>
+                <li>Write and execute basic Bash scripts.</li>
+            </ul>
+
+            <h3>Terminal vs Shell</h3>
+            <p>These terms are often used interchangeably, but they are different:</p>
+            <ul>
+                <li><strong>Terminal:</strong> The window/app that lets you type (the "skin").</li>
+                <li><strong>Shell:</strong> The program that interprets your commands and tells the OS what to do (the "brain"). <strong>Bash</strong> (Bourne Again SHell) is the most common shell.</li>
+            </ul>
+
+            <h3>Environment Variables</h3>
+            <p>Variables are used to store information that the shell can access.</p>
+            <pre># Setting a variable
+MY_NAME="Alice"
+
+# Using a variable (use the $ sign)
+echo $MY_NAME</pre>
+            <p>The most important variable is <code>$PATH</code>. It contains a list of directories where the shell looks for executable programs. When you type <code>ls</code>, the shell checks every folder in <code>$PATH</code> until it finds the <code>ls</code> binary.</p>
+
+            <h3>Redirection and Pipes</h3>
+            <p>One of the most powerful features of Linux is the ability to send the output of one command into another.</p>
+            
+            <h4>1. Redirection (<code>&gt;</code> and <code>&gt;&gt;</code>)</h4>
+            <p>Instead of printing to the screen, send output to a file.</p>
+            <pre>ls &gt; files.txt       # Overwrites the file with the list
+ls &gt;&gt; files.txt      # Appends the list to the end of the file</pre>
+
+            <h4>2. Pipes (<code>|</code>)</h4>
+            <p>Take the output of Command A and use it as the input for Command B.</p>
+            <pre>ps aux | grep python    # List all processes, then filter for "python"</pre>
+
+            <h3>Introduction to Bash Scripting</h3>
+            <p>A script is simply a file containing a sequence of commands. It allows you to automate complex tasks.</p>
+            <p><strong>Example: A Simple Backup Script</strong></p>
+            <pre>#!/bin/bash
+# The line above is the 'Shebang' - it tells Linux to use Bash to run this file
+
+echo "Starting backup..."
+mkdir -p ~/backups
+cp -r ~/Documents ~/backups/doc_backup_$(date +%F)
+echo "Backup completed successfully!"</pre>
+            <p>To run a script: <code>chmod +x backup.sh</code> then <code>./backup.sh</code>.</p>
+
+            <div class="box info-box">
+                <span class="box-title">The Power of Grep</span>
+                <p><code>grep</code> is a tool used to search for patterns in text. When combined with pipes, it becomes one of the most useful tools in a Linux administrator's toolkit.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Create a variable called <code>MESSAGE</code> and print it to the screen using <code>echo</code>.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Use <code>ls</code> and redirection (<code>&gt;</code>) to save a list of your files to a text file. Then, use <code>grep</code> and a pipe to search that file for a specific word.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Write a Bash script that creates five folders named <code>test1</code> through <code>test5</code> using a <code>for</code> loop. (Research: Bash for loops).</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You've moved from running single commands to manipulating data flow. By using variables, pipes, and scripts, you can now automate almost any repetitive task on your system.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I can explain the difference between a terminal and a shell.</div>
+                <div><input type="checkbox"> I know how to use $PATH.</div>
+                <div><input type="checkbox"> I can redirect output to a file.</div>
+                <div><input type="checkbox"> I can pipe the output of one command into another.</div>
+                <div><input type="checkbox"> I can write and execute a basic .sh script.</div>
+            </div>
+        </div>
+
+        <!-- Module 7 -->
+        <div id="mod7" class="page-break">
+            <h2>Module 7 — Networking</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand basic IP and DNS concepts.</li>
+                <li>Connect to remote servers using SSH.</li>
+                <li>Test connectivity using <code>ping</code> and <code>curl</code>.</li>
+                <li>Inspect network interfaces and IP addresses.</li>
+            </ul>
+
+            <h3>IP and DNS</h3>
+            <p>Every device on a network has an <strong>IP Address</strong> (e.g., <code>192.168.1.15</code>), which is like a phone number for the computer.</p>
+            <p>Because humans are bad at remembering numbers, we use the <strong>DNS (Domain Name System)</strong>. DNS translates a human-readable name (<code>google.com</code>) into an IP address.</p>
+
+            <h3>Remote Management: SSH</h3>
+            <p><strong>SSH (Secure Shell)</strong> is the industry standard for managing Linux servers. It allows you to log into a remote computer's terminal securely over the network.</p>
+            <pre>ssh username@remote-ip-address</pre>
+            <p>Once connected, you are typing commands on the remote machine, not your own.</p>
+
+            <h3>Networking Tools</h3>
+            
+            <h4>1. <code>ping</code></h4>
+            <p>Tests if a remote host is reachable. It sends a small packet of data and waits for a response.</p>
+            <pre>ping google.com</pre>
+
+            <h4>2. <code>curl</code></h4>
+            <p>A tool to transfer data from or to a server. It is most commonly used to download files or test if a web server is working.</p>
+            <pre>curl https://www.linux.org</pre>
+
+            <h4>3. <code>ip addr</code></h4>
+            <p>Used to check your own IP address and network interface status.</p>
+            <pre>ip addr show</pre>
+
+            <div class="box info-box">
+                <span class="box-title">SSH Keys vs Passwords</span>
+                <p>Professional servers disable password logins and use <strong>SSH Keys</strong> (a pair of cryptographic files). This is significantly more secure and allows for password-less automation.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Use <code>ping</code> to check if <code>8.8.8.8</code> (Google's DNS) is reachable. How long does the response take?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Use <code>curl</code> to fetch the headers of a website (use <code>curl -I</code>). What is the HTTP status code returned?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Research how to create an SSH key pair using <code>ssh-keygen</code>. How do you "push" your public key to a server so you can login without a password?</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>Networking is what makes Linux powerful. You've learned how to identify your IP, test connectivity with <code>ping</code>, fetch web data with <code>curl</code>, and securely access remote systems via <code>SSH</code>.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I understand the role of DNS.</div>
+                <div><input type="checkbox"> I can log into a remote server via SSH.</div>
+                <div><input type="checkbox"> I can find my own IP address.</div>
+                <div><input type="checkbox"> I can test connectivity to a website.</div>
+            </div>
+        </div>
+
+        <!-- Module 8 -->
+        <div id="mod8" class="page-break">
+            <h2>Module 8 — System Administration</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Manage system services using <code>systemd</code>.</li>
+                <li>Analyze system logs to troubleshoot errors.</li>
+                <li>Understand disk management and mounting.</li>
+            </ul>
+
+            <h3>Service Management: systemd</h3>
+            <p>A <strong>Service</strong> (or Daemon) is a program that runs in the background from the moment the system boots (e.g., a web server or a database). In modern Linux, these are managed by <code>systemd</code> via the <code>systemctl</code> command.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Start a service</td>
+                        <td><code>sudo systemctl start nginx</code></td>
+                    </tr>
+                    <tr>
+                        <td>Stop a service</td>
+                        <td><code>sudo systemctl stop nginx</code></td>
+                    </tr>
+                    <tr>
+                        <td>Restart a service</td>
+                        <td><code>sudo systemctl restart nginx</code></td>
+                    </tr>
+                    <tr>
+                        <td>Enable on boot</td>
+                        <td><code>sudo systemctl enable nginx</code></td>
+                    </tr>
+                    <tr>
+                        <td>Check status</td>
+                        <td><code>sudo systemctl status nginx</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Analyzing Logs</h3>
+            <p>When things go wrong, Linux records the event in logs. The primary tool for viewing these logs is <code>journalctl</code>.</p>
+            <pre>sudo journalctl -u nginx    # See logs for a specific service
+sudo journalctl -f              # "Follow" logs in real-time as they happen</pre>
+
+            <h3>Disks and Mounts</h3>
+            <p>In Linux, hardware devices (like USB drives) are not assigned letters. Instead, they are <strong>mounted</strong> to a folder in the filesystem tree.</p>
+            <ul>
+                <li><strong><code>df -h</code>:</strong> Shows how much disk space is left on all mounted partitions.</li>
+                <li><strong><code>lsblk</code>:</strong> Lists all block devices (disks and partitions).</li>
+                <li><strong><code>mount</code>:</strong> Attaches a physical disk to a directory.</li>
+            </ul>
+
+            <div class="box warning-box">
+                <span class="box-title">Danger: Unmounting</span>
+                <p>Never force-unmount a disk that is currently being written to. Always use <code>umount</code> and ensure no processes are accessing the directory.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Use <code>df -h</code> to find out which partition has the most free space on your system.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Check the status of the <code>ssh</code> service (if installed) using <code>systemctl</code>. Is it running? Is it enabled to start on boot?</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Find the system log file located at <code>/var/log/syslog</code> (or <code>/var/log/messages</code>). Use <code>tail -n 20</code> to see the last 20 lines of system activity.</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You've stepped into the role of an Administrator. You can now control background services, debug system failures using logs, and manage how physical disks are integrated into the filesystem.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I can start, stop, and enable services.</div>
+                <div><input type="checkbox"> I can read system logs using <code>journalctl</code>.</div>
+                <div><input type="checkbox"> I can check available disk space.</div>
+                <div><input type="checkbox"> I understand the concept of mounting.</div>
+            </div>
+        </div>
+
+        <!-- Module 9 -->
+        <div id="mod9" class="page-break">
+            <h2>Module 9 — Development Environment</h2>
+            
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Set up a C/C++ compilation pipeline with GCC and CMake.</li>
+                <li>Master Git for version control.</li>
+                <li>Configure a Python environment.</li>
+                <li>Choose and use a professional Linux text editor.</li>
+            </ul>
+
+            <h3>The Toolchain: GCC and CMake</h3>
+            <p>Linux is the native home of C and C++. The <strong>GCC (GNU Compiler Collection)</strong> converts your source code into an executable binary.</p>
+            <pre>gcc main.c -o my_program    # Compile a C file into a program called 'my_program'</pre>
+            <p>For larger projects, <code>CMake</code> is used to automate the build process by generating the necessary Makefiles.</p>
+
+            <h3>Version Control: Git</h3>
+            <p>Git is an essential tool for any developer to track changes in their code.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>git init</code></td>
+                        <td>Start a new repository</td>
+                    </tr>
+                    <tr>
+                        <td><code>git add .</code></td>
+                        <td>Stage all changes for commit</td>
+                    </tr>
+                    <tr>
+                        <td><code>git commit -m "msg"</code></td>
+                        <td>Save a snapshot of the current state</td>
+                    </tr>
+                    <tr>
+                        <td><code>git push</code></td>
+                        <td>Upload changes to a remote server (GitHub)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Python on Linux</h3>
+            <p>Almost every Linux distribution comes with Python pre-installed. It is widely used for automation and data science.</p>
+            <p><strong>Best Practice: Virtual Environments</strong><br>
+            Avoid installing Python packages globally. Use <code>venv</code> to create isolated environments for each project:</p>
+            <pre>python3 -m venv myenv       # Create environment
+source myenv/bin/activate        # Enter environment</pre>
+
+            <h3>Editors: Vim vs Nano vs VS Code</h3>
+            <p>You will encounter three types of editors in Linux:</p>
+            <ul>
+                <li><strong>Nano:</strong> Simple, intuitive, good for quick edits.</li>
+                <li><strong>Vim:</strong> Steep learning curve, but incredibly powerful. It allows you to edit files without ever touching the mouse.</li>
+                <li><strong>VS Code:</strong> A full IDE. Great for local development, can be connected to remote servers via SSH.</li>
+            </ul>
+
+            <div class="box info-box">
+                <span class="box-title">The Vim Escape</span>
+                <p>If you accidentally enter Vim and can't get out: Press <code>Esc</code>, then type <code>:q!</code> and press <code>Enter</code> to quit without saving.</p>
+            </div>
+
+            <div class="exercise-section">
+                <h3>Exercises</h3>
+                <div class="exercise-item">
+                    <span class="exercise-level level-basic">Basic</span>
+                    <p>Install the <code>build-essential</code> package (which includes GCC) and write a "Hello World" C program. Compile and run it.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-intermediate">Intermediate</span>
+                    <p>Initialize a Git repository in your <code>LinuxCourse</code> folder. Commit your exercises from the previous modules and create a branch called <code>final-review</code>.</p>
+                </div>
+                <div class="exercise-item">
+                    <span class="exercise-level level-challenge">Challenge</span>
+                    <p>Create a Python script that reads the output of <code>df -h</code> and prints a warning message if any disk is more than 80% full.</p>
+                </div>
+            </div>
+
+            <div class="box success-box">
+                <span class="box-title">Module Summary</span>
+                <p>You have transformed your Linux installation into a professional development workstation. You can compile code, track versions with Git, manage Python environments, and use professional editors.</p>
+            </div>
+
+            <div class="checklist">
+                <strong>Checklist:</strong>
+                <div><input type="checkbox"> I can compile a C program with GCC.</div>
+                <div><input type="checkbox"> I know the basic Git workflow (init, add, commit).</div>
+                <div><input type="checkbox"> I can create a Python virtual environment.</div>
+                <div><input type="checkbox"> I can edit files using a CLI editor.</div>
+            </div>
+        </div>
+
+        <!-- Final Project -->
+        <div id="project" class="page-break">
+            <h2>Final Project: The Server Build</h2>
+            
+            <div class="box info-box">
+                <span class="box-title">Project Description</span>
+                <p>Your goal is to design, configure, and deploy a functional <strong>Development Server</strong>. You will simulate a professional environment where you host a simple web application, secure the system, and automate maintenance.</p>
+            </div>
+
+            <h3>Project Requirements</h3>
+            <ol>
+                <li><strong>System Setup:</strong> A clean Linux installation (VM or Cloud).</li>
+                <li><strong>Security:</strong> 
+                    <ul>
+                        <li>Disable root password login.</li>
+                        <li>Configure SSH Key-based authentication.</li>
+                        <li>Create a dedicated <code>deploy</code> user with limited sudo privileges.</li>
+                    </ul>
+                </li>
+                <li><strong>Application Stack:</strong>
+                    <ul>
+                        <li>Install and configure a Web Server (e.g., Nginx).</li>
+                        <li>Set up a directory for the website content in <code>/var/www/html</code>.</li>
+                        <li>Ensure the web server starts automatically on boot.</li>
+                    </ul>
+                </li>
+                <li><strong>Automation:</strong>
+                    <ul>
+                        <li>Create a Bash script that:
+                            <ol>
+                                <li>Backs up the website content to a <code>/backups</code> folder.</li>
+                                <li>Logs the date and time of the backup to a file.</li>
+                                <li>Checks if the Nginx service is running.</li>
+                            </ol>
+                        </li>
+                    </ul>
+                </li>
+                <li><strong>Dev Tools:</strong> Install Git, Python, and GCC.</li>
+            </ol>
+
+            <h3>Recommended Approach</h3>
+            <p>Do not try to do everything at once. Follow these milestones:</p>
+            <ol>
+                <li><strong>Phase 1 (Foundation):</strong> Install OS &rarr; Create User &rarr; Setup SSH Keys.</li>
+                <li><strong>Phase 2 (Web Stack):</strong> Install Nginx &rarr; Configure HTML page &rarr; Verify with <code>curl</code>.</li>
+                <li><strong>Phase 3 (Tooling):</strong> Install Dev environment packages.</li>
+                <li><strong>Phase 4 (Automation):</strong> Write the backup script &rarr; Test it.</li>
+            </ol>
+
+            <div class="exercise-section">
+                <h3>Validation Checklist</h3>
+                <div><input type="checkbox"> I cannot SSH into the server using a password (only keys).</div>
+                <div><input type="checkbox"> Visiting the server's IP in a browser shows my custom page.</div>
+                <div><input type="checkbox"> The backup script runs without errors and creates a valid backup.</div>
+                <div><input type="checkbox"> All logs are correctly recorded in <code>/var/log</code>.</div>
+            </div>
+
+            <h3>Extension Ideas for Overachievers</h3>
+            <ul>
+                <li><strong>Firewall:</strong> Install <code>ufw</code> and block all ports except 22 (SSH) and 80 (HTTP).</li>
+                <li><strong>CI/CD:</strong> Use Git to "deploy" the website by pulling changes from a GitHub repo.</li>
+                <li><strong>Monitoring:</strong> Set up a <code>cron</code> job to run your backup script every night at 2 AM.</li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>
