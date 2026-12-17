@@ -5,7 +5,6 @@ A collection of my academic work, including research papers, technical reports, 
 ## Contents
 
 - **Research Papers** – Research papers and literature reviews.
-- **Technical Reports** – Technical documentation and project reports.
 - **Course Materials** – Academic notes and study materials.
 - **Thesis** – Master's thesis and related work.
 - **Presentations** – Academic presentations.
